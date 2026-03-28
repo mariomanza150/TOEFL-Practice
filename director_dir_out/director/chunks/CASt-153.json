@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 504,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 30,
+    "scriptSrcText": "on exitFrame\r  if rollOver(40) then\r    set the member of sprite 40 to \"HelpHL\"\r  else\r    set the member of sprite 40 to \"Help\"\r  end if\r  if rollOver(43) then\r    set the member of sprite 43 to \"NextReviewHL\"\r  else\r    set the member of sprite 43 to \"Next\"\r  end if\r  if rollOver(41) then\r    set the member of sprite 41 to \"QuitHL\"\r  else\r    set the member of sprite 41 to \"Quit\"\r  end if\r  go(the frame)\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

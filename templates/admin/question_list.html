@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Questions{% endblock %}
+
+{% block content %}
+  <div class="take-header">
+    <h2>Admin: Questions</h2>
+    <p class="meta"><strong>Exam:</strong> {{ exam_code }} <span class="muted">({{ exam_path }})</span></p>
+  </div>
+
+  <div class="help compact">
+    <ul class="help-list">
+      <li>Use filters to find unkeyed items or a specific category.</li>
+      <li>Edits are saved directly into the exam JSON file.</li>
+    </ul>
+  </div>
+
+  <div class="btn-row" style="margin-bottom: 0.75rem;">
+    <a class="btn" href="{{ url_for('admin_question_new', exam_code=exam_code) }}">Add question</a>
+    <a class="btn secondary" href="{{ url_for('admin_exams') }}">Back to exams</a>
+  </div>
+
+  <form method="get" class="admin-filters">
+    <div class="field">
+      <label for="q"><strong>Search</strong></label>
+      <input id="q" name="q" value="{{ q }}" class="text-input" placeholder="id or text contains...">
+    </div>
+
+    <div class="field">
+      <label for="category"><strong>Category</strong></label>
+      <select id="category" name="category">
+        <option value="">All</option>
+        {% for c in categories %}
+          <option value="{{ c }}" {% if c == selected_category %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="check">
+        <input type="checkbox" name="only_unkeyed" value="1" {% if only_unkeyed %}checked{% endif %}>
+        <span><strong>Only unkeyed</strong></span>
+      </label>
+    </div>
+
+    <div class="btn-row" style="margin-top: 0.5rem;">
+      <button class="btn primary" type="submit">Apply</button>
+      <a class="btn secondary" href="{{ url_for('admin_exams') }}">Change exam</a>
+    </div>
+  </form>
+
+  <table class="table admin-table">
+    <thead>
+      <tr>
+        <th>Section</th>
+        <th>Order</th>
+        <th>ID</th>
+        <th>Category</th>
+        <th>Keyed?</th>
+        <th>Question</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in questions %}
+        <tr>
+          <td>{{ row.section_name }}</td>
+          <td>{{ row.order }}</td>
+          <td><code>{{ row.id }}</code></td>
+          <td>{{ row.category }}</td>
+          <td>{% if row.has_key %}Yes{% else %}No{% endif %}</td>
+          <td class="truncate">{{ row.question_text }}</td>
+          <td>
+            <a class="btn secondary" href="{{ url_for('admin_question_edit', exam_code=exam_code, question_id=row.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('admin_question_delete', exam_code=exam_code, question_id=row.id) }}" style="display:inline;" onsubmit="return confirm('Delete question {{ row.id }}?');">
+              <button class="btn secondary" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if not questions %}
+    <p class="muted">No questions match your filters.</p>
+  {% endif %}
+{% endblock %}
+

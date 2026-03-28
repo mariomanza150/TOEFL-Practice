@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Exams{% endblock %}
+
+{% block content %}
+  <div class="take-header">
+    <h2>Admin: Exams</h2>
+    <p class="meta">Select an exam to manage its questions.</p>
+  </div>
+
+  <div class="btn-row">
+    <a class="btn secondary" href="{{ url_for('admin_dashboard') }}">Back to admin</a>
+    <a class="btn" href="{{ url_for('admin_exam_new') }}">New exam</a>
+  </div>
+
+  {% if exams %}
+    <ul class="exam-list">
+      {% for code, path in exams.items() %}
+        <li class="exam-card">
+          <h3>{{ code }}</h3>
+          <p class="exam-code">{{ path.name }}</p>
+          <div class="btn-row">
+            <a class="btn" href="{{ url_for('admin_question_list', exam_code=code) }}">Questions</a>
+            <form method="post" action="{{ url_for('admin_exam_delete', exam_code=code) }}" onsubmit="return confirm('Delete exam {{ code }}? This cannot be undone.');">
+              <button class="btn secondary" type="submit">Delete</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No exams found.</p>
+  {% endif %}
+{% endblock %}
+

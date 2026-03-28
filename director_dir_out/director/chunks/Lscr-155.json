@@ -1,0 +1,52 @@
+{
+  "totalLength": 170,
+  "totalLength2": 170,
+  "headerLength": 92,
+  "scriptNumber": 34,
+  "unk20": 2,
+  "parentNumber": -1,
+  "scriptFlags": 0,
+  "unk42": 0,
+  "castID": 65602,
+  "factoryNameID": -1,
+  "handlerVectorsCount": 1,
+  "handlerVectorsOffset": 168,
+  "handlerVectorsSize": 1,
+  "propertiesCount": 0,
+  "propertiesOffset": 108,
+  "globalsCount": 0,
+  "globalsOffset": 108,
+  "handlersCount": 1,
+  "handlersOffset": 108,
+  "literalsCount": 1,
+  "literalsOffset": 150,
+  "literalsDataCount": 10,
+  "literalsDataOffset": 158,
+  "propertyNameIDs": [],
+  "globalNameIDs": [],
+  "handlers": [
+    {
+      "nameID": 45,
+      "vectorPos": 0,
+      "compiledLen": 14,
+      "compiledOffset": 92,
+      "argumentCount": 0,
+      "argumentOffset": 106,
+      "localsCount": 0,
+      "localsOffset": 106,
+      "globalsCount": 0,
+      "globalsOffset": 106,
+      "unknown1": 12,
+      "unknown2": 1,
+      "lineCount": 2,
+      "lineOffset": 106
+    }
+  ],
+  "literals": [
+    {
+      "type": 1,
+      "offset": 0,
+      "value": "help"
+    }
+  ]
+}

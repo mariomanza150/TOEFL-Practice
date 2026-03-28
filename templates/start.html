@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Start - {{ exam.exam_title }}{% endblock %}
+
+{% block content %}
+  <h2>{{ exam.exam_title }}</h2>
+  <p class="meta">Build a 20‑question practice set.</p>
+
+  <div class="help">
+    <p><strong>How this works:</strong></p>
+    <ul class="help-list">
+      <li><strong>Exam type</strong> is a preset that groups categories (fastest way to focus).</li>
+      <li><strong>Fine-grained categories</strong> lets you narrow further. If you pick categories, only those will appear.</li>
+      <li>Your progress is saved as you go (you can move back/next before submitting).</li>
+    </ul>
+  </div>
+
+  <form method="post" class="start-form">
+    <div class="field">
+      <label for="macro_id"><strong>Exam type</strong></label>
+      <p class="field-help muted">Choose a preset focus area, or leave “All categories”.</p>
+      <select id="macro_id" name="macro_id">
+        <option value="all">All categories</option>
+        {% for m in macros %}
+          <option value="{{ m.id }}">{{ m.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <details class="field">
+      <summary><strong>Fine-grained categories (optional)</strong></summary>
+      <p class="field-help muted">Optional: pick one or more categories. Leave blank to use the exam type above.</p>
+      <div class="category-grid">
+        {% for cat in categories %}
+          <label class="check">
+            <input type="checkbox" name="categories" value="{{ cat }}">
+            <span>{{ cat }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </details>
+
+    <button class="btn primary" type="submit">Start (20 questions)</button>
+    <p class="muted">You can change your selection anytime by coming back to this page.</p>
+  </form>
+{% endblock %}
+

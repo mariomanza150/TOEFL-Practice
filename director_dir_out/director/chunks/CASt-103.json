@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 141,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 26,
+    "scriptSrcText": "on mouseUp\r  set gnum to gnum - 1\r  go(\"Quit\")\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Results - {{ exam.exam_title }}{% endblock %}
+
+{% block content %}
+  <h2>Results: {{ exam.exam_title }}</h2>
+
+  {% if not has_key %}
+    <div class="notice">
+      <p><strong>Note:</strong> This question set does not include an answer key yet, so correctness-based scoring and recommendations are limited.</p>
+    </div>
+  {% endif %}
+
+  <div class="help compact">
+    <ul class="help-list">
+      <li><strong>What you’ll see here:</strong> your selections, category breakdown, and (when keyed) correctness + targeted suggestions.</li>
+      <li><strong>Next step:</strong> take another 20 in the same focus area, or switch exams from the home page.</li>
+    </ul>
+  </div>
+
+  <div class="score-summary">
+    <p><strong>Score:</strong> {{ earned_points }} / {{ total_points }} ({{ "%.1f"|format(overall_percent) }}%)</p>
+  </div>
+
+  <h3>Category breakdown</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Correct</th>
+        <th>Accuracy</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in categories %}
+        <tr>
+          <td>{{ row.category }}</td>
+          <td>{{ row.earned }} / {{ row.total }}</td>
+          <td>{% if has_key %}{{ "%.1f"|format(row.acc) }}%{% else %}—{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>Study suggestions</h3>
+  {% if has_key and weakest %}
+    <ul>
+      {% for w in weakest %}
+        <li>
+          <strong>{{ w.category }}</strong> — {{ w.earned }}/{{ w.total }} correct ({{ "%.1f"|format(w.acc) }}%). Focus here next.
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Complete more keyed practice (or add an answer key) to unlock targeted suggestions.</p>
+  {% endif %}
+
+  <h3>Question review</h3>
+  <ul class="question-review">
+    {% for item in detailed %}
+      {% set q = item.question %}
+      <li class="question-review-item {% if item.is_correct %}correct{% else %}incorrect{% endif %}">
+        <h4>{{ item.category }} — {{ q.id }}</h4>
+        <p class="question-text">{{ q.question_text }}</p>
+        <ul class="choices">
+          {% for choice in q.choices %}
+            {% set idx = loop.index0 %}
+            <li
+              class="
+                {% if q.correct_choice_index is not none and idx == q.correct_choice_index %}correct-answer{% endif %}
+                {% if idx == item.user_choice and (q.correct_choice_index is not none) and not item.is_correct %}your-answer{% endif %}
+              "
+            >
+              {{ chr(65 + idx) }}. {{ choice }}
+              {% if q.correct_choice_index is not none and idx == q.correct_choice_index %} (correct){% endif %}
+              {% if idx == item.user_choice and (q.correct_choice_index is not none) and not item.is_correct %} (your answer){% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        {% if q.explanation %}
+          <p class="explanation"><strong>Hint/Tag:</strong> {{ q.explanation }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <p class="results-actions">
+    <a class="btn" href="{{ url_for('start_view', exam_code=exam.exam_code) }}">Take another 20</a>
+    <a class="btn" href="{{ url_for('index') }}">Back to exams</a>
+  </p>
+{% endblock %}
+

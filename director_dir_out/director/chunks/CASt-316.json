@@ -1,0 +1,15 @@
+{
+  "type": 1,
+  "infoLen": 135,
+  "specificDataLen": 28,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 4,
+    "scriptId": 36,
+    "scriptSrcText": "on mouseUp\r  go(\"RvDisplay\")\rend\r",
+    "name": "BigButtonOK"
+  },
+  "member": {}
+}

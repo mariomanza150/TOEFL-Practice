@@ -1,0 +1,55 @@
+{
+  "exam_title": "Sample TOEFL Practice Test",
+  "exam_code": "sample_toefl_01",
+  "description": "Sample exam structure. Replace with real extracted content.",
+  "total_duration_minutes": 60,
+  "sections": [
+    {
+      "id": "reading",
+      "name": "Reading Comprehension",
+      "description": "Read the passage and answer the questions.",
+      "questions": [
+        {
+          "id": "reading_q1",
+          "order": 1,
+          "passage_id": "p1",
+          "question_text": "According to the passage, why did the author move to New York?",
+          "choices": [
+            "To study at university",
+            "To find a new job",
+            "To be closer to family",
+            "To improve his English"
+          ],
+          "correct_choice_index": 1,
+          "explanation": null,
+          "points": 1,
+          "category": "Grammer"
+        },
+        {
+          "id": "reading_q2",
+          "order": 2,
+          "passage_id": "p1",
+          "question_text": "How did the author feel when he first arrived in New York?",
+          "choices": [
+            "Relaxed",
+            "Angry",
+            "Overwhelmed",
+            "Disappointed"
+          ],
+          "correct_choice_index": 2,
+          "explanation": "The passage says the author was 'overwhelmed by the size of the city.'",
+          "points": 1,
+          "category": "Vocabulary"
+        }
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "id": "p1",
+      "section_id": "reading",
+      "title": "Moving to New York",
+      "text": "When I first arrived in New York, I was overwhelmed by the size of the city. I had moved there to find a new job and start a different life..."
+    }
+  ]
+}

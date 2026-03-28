@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 292,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 16,
+    "scriptSrcText": "on exitFrame\r  go(the frame)\r  continueOpt()\rend\r\ron continueOpt\r  if rollOver(18) then\r    set the member of sprite 18 to \"continueHL\"\r  else\r    set the member of sprite 18 to \"continue\"\r  end if\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

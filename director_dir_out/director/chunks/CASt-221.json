@@ -1,0 +1,15 @@
+{
+  "type": 1,
+  "infoLen": 102,
+  "specificDataLen": 28,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 4,
+    "scriptId": 0,
+    "scriptSrcText": "",
+    "name": "BigButtonOK"
+  },
+  "member": {}
+}

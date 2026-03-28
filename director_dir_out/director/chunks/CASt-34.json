@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 403,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 2,
+    "scriptSrcText": "on enterFrame\r  global gqbuffer, gLevel, gnum\r  set the visible of sprite 61 to 0\r  fetchQuestion()\r  put \"Test \" into field \"Status\"\r  put string(gLevel) after field \"Status\"\r  put \" Question \" after field \"Status\"\r  put string(gnum) after field \"Status\"\r  put gqbuffer into field \"onstage\"\r  setUnderline()\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

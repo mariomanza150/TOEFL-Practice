@@ -1,0 +1,82 @@
+{
+  "totalLength": 382,
+  "totalLength2": 382,
+  "headerLength": 92,
+  "scriptNumber": 1,
+  "unk20": 2,
+  "parentNumber": -1,
+  "scriptFlags": 0,
+  "unk42": 0,
+  "castID": 65540,
+  "factoryNameID": -1,
+  "handlerVectorsCount": 15,
+  "handlerVectorsOffset": 352,
+  "handlerVectorsSize": 16384,
+  "propertiesCount": 0,
+  "propertiesOffset": 168,
+  "globalsCount": 0,
+  "globalsOffset": 168,
+  "handlersCount": 1,
+  "handlersOffset": 168,
+  "literalsCount": 7,
+  "literalsOffset": 210,
+  "literalsDataCount": 86,
+  "literalsDataOffset": 266,
+  "propertyNameIDs": [],
+  "globalNameIDs": [],
+  "handlers": [
+    {
+      "nameID": 14,
+      "vectorPos": 14,
+      "compiledLen": 59,
+      "compiledOffset": 92,
+      "argumentCount": 0,
+      "argumentOffset": 152,
+      "localsCount": 0,
+      "localsOffset": 152,
+      "globalsCount": 3,
+      "globalsOffset": 152,
+      "unknown1": 14,
+      "unknown2": 2,
+      "lineCount": 9,
+      "lineOffset": 158
+    }
+  ],
+  "literals": [
+    {
+      "type": 1,
+      "offset": 0,
+      "value": "Test "
+    },
+    {
+      "type": 1,
+      "offset": 10,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 22,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 34,
+      "value": " Question "
+    },
+    {
+      "type": 1,
+      "offset": 50,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 62,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 74,
+      "value": "onstage"
+    }
+  ]
+}

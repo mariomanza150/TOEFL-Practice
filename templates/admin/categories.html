@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Categories{% endblock %}
+
+{% block content %}
+  <div class="take-header">
+    <h2>Admin: Categories</h2>
+    <p class="meta">These presets appear on the “Start (type + categories)” page.</p>
+  </div>
+
+  {% if error %}
+    <div class="notice">
+      <p><strong>Error:</strong> {{ error }}</p>
+    </div>
+  {% endif %}
+
+  <div class="help compact">
+    <ul class="help-list">
+      <li><strong>Macro id</strong> must be unique (used in URLs/forms).</li>
+      <li><strong>Categories</strong> should match question <code>category</code> values exactly.</li>
+      <li>One category per line.</li>
+    </ul>
+  </div>
+
+  <form method="post" class="admin-form">
+    <table class="table admin-table">
+      <thead>
+        <tr>
+          <th style="width: 14rem;">Macro id</th>
+          <th style="width: 18rem;">Name</th>
+          <th>Categories (one per line)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in macros %}
+          <tr>
+            <td><input class="text-input" name="macro_id" value="{{ m.id }}"></td>
+            <td><input class="text-input" name="macro_name" value="{{ m.name }}"></td>
+            <td>
+              <textarea class="text-area" name="macro_categories" rows="5">{% for c in (m.categories or []) %}{{ c }}{% if not loop.last %}{{ "\n" }}{% endif %}{% endfor %}</textarea>
+            </td>
+          </tr>
+        {% endfor %}
+        <tr>
+          <td><input class="text-input" name="macro_id" value=""></td>
+          <td><input class="text-input" name="macro_name" value=""></td>
+          <td><textarea class="text-area" name="macro_categories" rows="5"></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="btn-row" style="margin-top: 0.75rem;">
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn secondary" href="{{ url_for('admin_dashboard') }}">Back to admin</a>
+    </div>
+  </form>
+{% endblock %}
+

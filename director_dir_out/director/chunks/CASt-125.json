@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 237,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 39,
+    "scriptSrcText": "on exitFrame\r  global gcat\r  set the text of member \"helpcat\" to EMPTY\r  set the member of sprite 4 to gcat\r  set the visible of sprite 4 to 1\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

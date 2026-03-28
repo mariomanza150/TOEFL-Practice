@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 825,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 1,
+    "scriptSrcText": "on exitFrame\r  global gLevel, gqnum, gChoice, gnum, gQuestWrong, gQuestOrder, gcorrectcount, gWLinecnt, gWLine\r  set gChoice to -1\r  set gqnum to 0\r  set gnum to 0\r  set gcorrectcount to 0\r  set gWLinecnt to 0\r  set gWLine to 1\r  set the visible of sprite 21 to 0\r  set the visible of sprite 22 to 0\r  set the member of sprite 42 to \"quit\"\r  set the member of sprite 43 to \"answerconfirm\"\r  set the visible of sprite 43 to 1\r  set the member of sprite 44 to \"nexthl\"\r  set the visible of sprite 44 to 1\r  updateStage()\r  put EMPTY into field \"WrongCats\"\r  put EMPTY into field \"ListNum\"\r  repeat with e = 1 to 20\r    put e into item e of field \"ListNum\"\r  end repeat\r  deleteAll(gQuestWrong)\r  deleteAll(gQuestOrder)\r  nextquest()\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

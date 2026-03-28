@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block title %}TOEFL Practice{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="site-header-row">
+          <h1><a href="{{ url_for('index') }}">TOEFL Practice</a></h1>
+          <nav class="site-nav">
+            {% if is_admin() %}
+              <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+              <form method="post" action="{{ url_for('logout') }}" class="nav-form">
+                <button type="submit" class="link-btn">Log out</button>
+              </form>
+            {% else %}
+              <a href="{{ url_for('login') }}">Admin login</a>
+            {% endif %}
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="site-main">
+      <div class="container">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </body>
+</html>
+

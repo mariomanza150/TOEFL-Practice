@@ -1,0 +1,77 @@
+{
+  "totalLength": 398,
+  "totalLength2": 398,
+  "headerLength": 92,
+  "scriptNumber": 29,
+  "unk20": 2,
+  "parentNumber": -1,
+  "scriptFlags": 0,
+  "unk42": 0,
+  "castID": 65589,
+  "factoryNameID": -1,
+  "handlerVectorsCount": 16,
+  "handlerVectorsOffset": 366,
+  "handlerVectorsSize": 32768,
+  "propertiesCount": 0,
+  "propertiesOffset": 204,
+  "globalsCount": 0,
+  "globalsOffset": 204,
+  "handlersCount": 1,
+  "handlersOffset": 204,
+  "literalsCount": 6,
+  "literalsOffset": 246,
+  "literalsDataCount": 72,
+  "literalsDataOffset": 294,
+  "propertyNameIDs": [],
+  "globalNameIDs": [],
+  "handlers": [
+    {
+      "nameID": 0,
+      "vectorPos": 15,
+      "compiledLen": 93,
+      "compiledOffset": 92,
+      "argumentCount": 0,
+      "argumentOffset": 186,
+      "localsCount": 0,
+      "localsOffset": 186,
+      "globalsCount": 0,
+      "globalsOffset": 186,
+      "unknown1": 12,
+      "unknown2": 1,
+      "lineCount": 17,
+      "lineOffset": 186
+    }
+  ],
+  "literals": [
+    {
+      "type": 1,
+      "offset": 0,
+      "value": "HelpHL"
+    },
+    {
+      "type": 1,
+      "offset": 12,
+      "value": "Help"
+    },
+    {
+      "type": 1,
+      "offset": 22,
+      "value": "NextReviewHL"
+    },
+    {
+      "type": 1,
+      "offset": 40,
+      "value": "Next"
+    },
+    {
+      "type": 1,
+      "offset": 50,
+      "value": "QuitHL"
+    },
+    {
+      "type": 1,
+      "offset": 62,
+      "value": "Quit"
+    }
+  ]
+}

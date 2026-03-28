@@ -1,0 +1,87 @@
+{
+  "totalLength": 514,
+  "totalLength2": 514,
+  "headerLength": 92,
+  "scriptNumber": 0,
+  "unk20": 2,
+  "parentNumber": -1,
+  "scriptFlags": 0,
+  "unk42": 0,
+  "castID": 65539,
+  "factoryNameID": -1,
+  "handlerVectorsCount": 16,
+  "handlerVectorsOffset": 482,
+  "handlerVectorsSize": 32768,
+  "propertiesCount": 0,
+  "propertiesOffset": 286,
+  "globalsCount": 0,
+  "globalsOffset": 286,
+  "handlersCount": 1,
+  "handlersOffset": 286,
+  "literalsCount": 8,
+  "literalsOffset": 328,
+  "literalsDataCount": 90,
+  "literalsDataOffset": 392,
+  "propertyNameIDs": [],
+  "globalNameIDs": [],
+  "handlers": [
+    {
+      "nameID": 0,
+      "vectorPos": 15,
+      "compiledLen": 147,
+      "compiledOffset": 92,
+      "argumentCount": 0,
+      "argumentOffset": 240,
+      "localsCount": 1,
+      "localsOffset": 240,
+      "globalsCount": 9,
+      "globalsOffset": 242,
+      "unknown1": 12,
+      "unknown2": 1,
+      "lineCount": 26,
+      "lineOffset": 260
+    }
+  ],
+  "literals": [
+    {
+      "type": 1,
+      "offset": 0,
+      "value": "quit"
+    },
+    {
+      "type": 1,
+      "offset": 10,
+      "value": "answerconfirm"
+    },
+    {
+      "type": 1,
+      "offset": 28,
+      "value": "nexthl"
+    },
+    {
+      "type": 1,
+      "offset": 40,
+      "value": ""
+    },
+    {
+      "type": 1,
+      "offset": 46,
+      "value": "WrongCats"
+    },
+    {
+      "type": 1,
+      "offset": 60,
+      "value": ""
+    },
+    {
+      "type": 1,
+      "offset": 66,
+      "value": "ListNum"
+    },
+    {
+      "type": 1,
+      "offset": 78,
+      "value": "ListNum"
+    }
+  ]
+}

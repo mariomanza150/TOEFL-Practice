@@ -1,0 +1,15 @@
+{
+  "type": 3,
+  "infoLen": 62,
+  "specificDataLen": 28,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 8,
+    "scriptId": 0,
+    "scriptSrcText": "",
+    "name": "sp1"
+  },
+  "member": {}
+}

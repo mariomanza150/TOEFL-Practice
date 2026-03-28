@@ -1,0 +1,15 @@
+{
+  "type": 1,
+  "infoLen": 141,
+  "specificDataLen": 28,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 10,
+    "scriptSrcText": "on mouseUp\r  updateStage()\rend\r",
+    "name": "AnswerConfirm_ghost"
+  },
+  "member": {}
+}

@@ -1,0 +1,14 @@
+{
+  "macros": [
+    {
+      "id": "CAT001",
+      "name": "Science",
+      "categories": ["Physics", "Chemistry", "Biology"]
+    },
+    {
+      "id": "CAT002",
+      "name": "Math",
+      "categories": ["Algebra", "Geometry", "Calculus"]
+    }
+  ]
+}

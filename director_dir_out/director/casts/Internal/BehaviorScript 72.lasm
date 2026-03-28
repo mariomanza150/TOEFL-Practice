@@ -1,0 +1,6 @@
+on mouseUp
+  [  0] pushcons 0 .............................. <"QUIT2">
+  [  2] pusharglistnoret 1 ...................... <"QUIT2">
+  [  4] extcall 20 .............................. go("QUIT2")
+  [  6] ret
+end

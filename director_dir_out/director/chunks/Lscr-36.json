@@ -1,0 +1,52 @@
+{
+  "totalLength": 168,
+  "totalLength2": 168,
+  "headerLength": 92,
+  "scriptNumber": 23,
+  "unk20": 2,
+  "parentNumber": -1,
+  "scriptFlags": 0,
+  "unk42": 0,
+  "castID": 65582,
+  "factoryNameID": -1,
+  "handlerVectorsCount": 2,
+  "handlerVectorsOffset": 164,
+  "handlerVectorsSize": 2,
+  "propertiesCount": 0,
+  "propertiesOffset": 102,
+  "globalsCount": 0,
+  "globalsOffset": 102,
+  "handlersCount": 1,
+  "handlersOffset": 102,
+  "literalsCount": 1,
+  "literalsOffset": 144,
+  "literalsDataCount": 12,
+  "literalsDataOffset": 152,
+  "propertyNameIDs": [],
+  "globalNameIDs": [],
+  "handlers": [
+    {
+      "nameID": 21,
+      "vectorPos": 1,
+      "compiledLen": 7,
+      "compiledOffset": 92,
+      "argumentCount": 0,
+      "argumentOffset": 100,
+      "localsCount": 0,
+      "localsOffset": 100,
+      "globalsCount": 0,
+      "globalsOffset": 100,
+      "unknown1": 10,
+      "unknown2": 1,
+      "lineCount": 1,
+      "lineOffset": 100
+    }
+  ],
+  "literals": [
+    {
+      "type": 1,
+      "offset": 0,
+      "value": "review"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 1464,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 19,
+    "scriptSrcText": "global lst, lpos, gChoiceStart, gChoiceEnd, gLevel\r\ron exitFrame\r  if rollOver(5) then\r    findTestChoice()\r  end if\r  go(the frame)\rend\r\ron findTestChoice\r  set lpos to the mouseWord\r  if lpos > 0 then\r    if lpos < 151 then\r      set gLevel to lpos\r      set gChoiceStart to ((gLevel - 1) * 5) + 3\r      set gChoiceEnd to gChoiceStart + 1\r      if lpos > 99 then\r        set gChoiceStart to gChoiceStart - 1\r      end if\r    end if\r  end if\r  if gLevel > -1 then\r    hiLiTestChoice()\r  else\r    set the visible of sprite 21 to 0\r    set the visible of sprite 22 to 0\r  end if\r  updateStage()\rend\r\ron hiLiTestChoice\r  global gLastLevel\r  if gLastLevel <> gLevel then\r    set gLastLevel to gLevel\r    set loc1 to charPosToLoc(member \"menu\", gChoiceStart)\r    set loc2 to charPosToLoc(member \"menu\", gChoiceEnd)\r    set q to lineHeight(member \"menu\", 2)\r    set fh to -((q + q + 1) / 3)\r    if the machineType = 256 then\r      set fh to -((q + q + 1) / 3)\r      set loc1 to loc1 + point(-4, 3) + the loc of sprite 5\r    else\r      set fh to -((q + q + 1) / 2)\r      set loc1 to loc1 + point(-4, 0) + the loc of sprite 5\r    end if\r    set loc2 to loc2 + point(11, fh) + the loc of sprite 5\r    set the rect of sprite 21 to rect(loc1, loc2)\r    set the rect of sprite 22 to rect(loc1, loc2)\r  end if\r  set the visible of sprite 21 to 1\r  set the visible of sprite 22 to 1\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

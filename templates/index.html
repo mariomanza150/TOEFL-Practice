@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Select Exam{% endblock %}
+
+{% block content %}
+  <h2>Select an exam</h2>
+  <div class="help">
+    <p><strong>Quick start:</strong> Pick an exam below.</p>
+    <ul class="help-list">
+      <li><strong>Start (type + categories)</strong> gives you a focused 20‑question practice set.</li>
+      <li><strong>Open full exam</strong> opens the entire exam in one page (good for a full run-through).</li>
+    </ul>
+    <p class="muted">Tip: Some exams may not have answer keys yet—your results will still show your selections, but scoring may be limited.</p>
+  </div>
+  {% if exams %}
+    <ul class="exam-list">
+      {% for exam in exams %}
+        <li class="exam-card">
+          <h3>{{ exam.exam_title }}</h3>
+          <p class="exam-code">{{ exam.exam_code }}</p>
+          {% if exam.description %}
+            <p>{{ exam.description }}</p>
+          {% endif %}
+          <p class="meta">Duration: {{ exam.total_duration_minutes }} minutes</p>
+          <div class="btn-row">
+            <a class="btn" href="{{ url_for('start_view', exam_code=exam.exam_code) }}">Start (type + categories)</a>
+            <a class="btn secondary" href="{{ url_for('exam_view', exam_code=exam.exam_code) }}">Open full exam</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="notice">
+      <p><strong>No exams found.</strong> Add exam JSON files to the <code>data</code> folder.</p>
+      <p class="muted">An exam file should include at least <code>exam_code</code>, <code>exam_title</code>, and a non-empty <code>sections</code> list.</p>
+    </div>
+  {% endif %}
+{% endblock %}
+

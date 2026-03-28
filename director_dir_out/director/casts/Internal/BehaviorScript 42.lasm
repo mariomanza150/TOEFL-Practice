@@ -1,0 +1,67 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"You have answered ">
+  [  2] pushcons 8 .............................. <"Status">
+  [  4] pushzero ................................ <0>
+  [  5] put 22 .................................. put "You have answered " into field "Status"
+  [  7] getglobal 4 ............................. <gcorrectcount>
+  [  9] pusharglist 1 ........................... <gcorrectcount>
+  [ 11] extcall 16 .............................. <string(gcorrectcount)>
+  [ 13] pushcons 16 ............................. <"Status">
+  [ 15] pushzero ................................ <0>
+  [ 16] put 38 .................................. put string(gcorrectcount) after field "Status"
+  [ 18] pushcons 24 ............................. <" out of ">
+  [ 20] pushcons 32 ............................. <"Status">
+  [ 22] pushzero ................................ <0>
+  [ 23] put 38 .................................. put " out of " after field "Status"
+  [ 25] getglobal 10 ............................ <gQuestOrder>
+  [ 27] pusharglist 1 ........................... <gQuestOrder>
+  [ 29] extcall 86 .............................. <count(gQuestOrder)>
+  [ 31] pusharglist 1 ........................... <count(gQuestOrder)>
+  [ 33] extcall 16 .............................. <string(count(gQuestOrder))>
+  [ 35] pushcons 40 ............................. <"Status">
+  [ 37] pushzero ................................ <0>
+  [ 38] put 38 .................................. put string(count(gQuestOrder)) after field "Status"
+  [ 40] pushcons 48 ............................. <" questions correctly.">
+  [ 42] pushcons 56 ............................. <"Status">
+  [ 44] pushzero ................................ <0>
+  [ 45] put 38 .................................. put " questions correctly." after field "Status"
+  [ 47] pushcons 64 ............................. <"WrongCats">
+  [ 49] pushzero ................................ <0>
+  [ 50] pushcons 72 ............................. <"FixedSys">
+  [ 52] pushint8 4 .............................. <4>
+  [ 54] set 9 ................................... set the textFont of member "WrongCats" to "FixedSys"
+  [ 56] getglobal 9 ............................. <gQuestWrong>
+  [ 58] pusharglist 1 ........................... <gQuestWrong>
+  [ 60] extcall 86 .............................. <count(gQuestWrong)>
+  [ 62] setglobal 48 ............................ set gnumWrong to count(gQuestWrong)
+  [ 64] getglobal 48 ............................ <gnumWrong>
+  [ 66] pushzero ................................ <0>
+  [ 67] gt ...................................... <gnumWrong > 0>
+  [ 68] jmpifz [ 90] ............................ if gnumWrong > 0 then / else
+  [ 71] pushint8 2 .............................. <2>
+  [ 73] pushint8 1 .............................. <1>
+  [ 75] pushint8 25 ............................. <25>
+  [ 77] set 6 ................................... set the visible of sprite 2 to 1
+  [ 79] pushint8 7 .............................. <7>
+  [ 81] pushint8 1 .............................. <1>
+  [ 83] pushint8 25 ............................. <25>
+  [ 85] set 6 ................................... set the visible of sprite 7 to 1
+  [ 87] jmp [104]
+  [ 90] pushint8 2 .............................. <2>
+  [ 92] pushzero ................................ <0>
+  [ 93] pushint8 25 ............................. <25>
+  [ 95] set 6 ................................... set the visible of sprite 2 to 0
+  [ 97] pushint8 7 .............................. <7>
+  [ 99] pushzero ................................ <0>
+  [100] pushint8 25 ............................. <25>
+  [102] set 6 ................................... set the visible of sprite 7 to 0
+  [104] pushint8 43 ............................. <43>
+  [106] pushzero ................................ <0>
+  [107] pushint8 25 ............................. <25>
+  [109] set 6 ................................... set the visible of sprite 43 to 0
+  [111] pushint8 44 ............................. <44>
+  [113] pushzero ................................ <0>
+  [114] pushint8 25 ............................. <25>
+  [116] set 6 ................................... set the visible of sprite 44 to 0
+  [118] ret
+end

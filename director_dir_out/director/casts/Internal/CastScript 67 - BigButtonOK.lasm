@@ -1,0 +1,6 @@
+on mouseUp
+  [  0] pushcons 0 .............................. <"RvDisplay">
+  [  2] pusharglistnoret 1 ...................... <"RvDisplay">
+  [  4] extcall 20 .............................. go("RvDisplay")
+  [  6] ret
+end

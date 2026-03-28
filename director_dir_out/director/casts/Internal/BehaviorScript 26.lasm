@@ -1,0 +1,26 @@
+on exitFrame
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 19 ........................... <the frame>
+  [  4] pusharglistnoret 1 ...................... <the frame>
+  [  6] extcall 20 .............................. go(the frame)
+  [  8] pusharglistnoret 0 ...................... <>
+  [ 10] localcall 1 ............................. continueOpt()
+  [ 12] ret
+end
+
+on continueOpt
+  [  0] pushint8 18 ............................. <18>
+  [  2] pusharglist 1 ........................... <18>
+  [  4] extcall 44 .............................. <rollOver(18)>
+  [  6] jmpifz [ 20] ............................ if rollOver(18) then / else
+  [  9] pushint8 18 ............................. <18>
+  [ 11] pushcons 0 .............................. <"continueHL">
+  [ 13] pushint8 37 ............................. <37>
+  [ 15] set 6 ................................... set the member of sprite 18 to "continueHL"
+  [ 17] jmp [ 28]
+  [ 20] pushint8 18 ............................. <18>
+  [ 22] pushcons 8 .............................. <"continue">
+  [ 24] pushint8 37 ............................. <37>
+  [ 26] set 6 ................................... set the member of sprite 18 to "continue"
+  [ 28] ret
+end

@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 190,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 20,
+    "scriptSrcText": "global gChoiceStart, gChoiceEnd, gLevel\r\ron mouseUp\r  if gLevel > 0 then\r    go(#next)\r  end if\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

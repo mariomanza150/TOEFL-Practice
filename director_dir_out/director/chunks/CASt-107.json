@@ -1,0 +1,15 @@
+{
+  "type": 4,
+  "infoLen": 59,
+  "specificDataLen": 0,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 0,
+    "scriptSrcText": "",
+    "name": "MacPalette2.PICT Palette"
+  },
+  "member": {}
+}

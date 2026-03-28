@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+  <h2>Admin login</h2>
+
+  {% if using_default_admin_password %}
+    <div class="notice">
+      <p><strong>Default password is active.</strong> Set <code>ADMIN_PASSWORD</code> in your environment.</p>
+    </div>
+  {% endif %}
+
+  {% if error %}
+    <div class="notice">
+      <p><strong>Error:</strong> {{ error }}</p>
+    </div>
+  {% endif %}
+
+  <form method="post" class="start-form">
+    <div class="field">
+      <label for="password"><strong>Password</strong></label>
+      <input id="password" name="password" type="password" autocomplete="current-password" class="text-input">
+    </div>
+    <button class="btn primary" type="submit">Log in</button>
+  </form>
+{% endblock %}
+

@@ -1,0 +1,15 @@
+{
+  "type": 1,
+  "infoLen": 162,
+  "specificDataLen": 28,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 35,
+    "scriptSrcText": "on mouseDown\r  set the visible of sprite 4 to 0\r  go(\"help\")\rend\r",
+    "name": "helphl"
+  },
+  "member": {}
+}

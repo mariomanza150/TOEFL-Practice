@@ -1,0 +1,15 @@
+{
+  "type": 1,
+  "infoLen": 359,
+  "specificDataLen": 28,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 13,
+    "scriptSrcText": "on mouseDown\r  global gChoice\r  if gChoice = -1 then\r    set the visible of sprite 61 to 1\r  else\r    set the visible of sprite 61 to 0\r    set the member of sprite 43 to \"AnswerConfirmhl\"\r    set the member of sprite 44 to \"next\"\r    updateStage()\r  end if\rend\r",
+    "name": "nexthl"
+  },
+  "member": {}
+}

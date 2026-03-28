@@ -1,0 +1,6 @@
+on mouseUp
+  [  0] pushcons 0 .............................. <"menu">
+  [  2] pusharglistnoret 1 ...................... <"menu">
+  [  4] extcall 20 .............................. go("menu")
+  [  6] ret
+end

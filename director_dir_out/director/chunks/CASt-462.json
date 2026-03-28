@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 119,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 40,
+    "scriptSrcText": "on mouseUp\r  go(\"QUIT2\")\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "totalLength": 408,
+  "totalLength2": 408,
+  "headerLength": 92,
+  "scriptNumber": 16,
+  "unk20": 2,
+  "parentNumber": -1,
+  "scriptFlags": 0,
+  "unk42": 0,
+  "castID": 65565,
+  "factoryNameID": -1,
+  "handlerVectorsCount": 16,
+  "handlerVectorsOffset": 376,
+  "handlerVectorsSize": 32768,
+  "propertiesCount": 0,
+  "propertiesOffset": 216,
+  "globalsCount": 0,
+  "globalsOffset": 216,
+  "handlersCount": 1,
+  "handlersOffset": 216,
+  "literalsCount": 6,
+  "literalsOffset": 258,
+  "literalsDataCount": 70,
+  "literalsDataOffset": 306,
+  "propertyNameIDs": [],
+  "globalNameIDs": [],
+  "handlers": [
+    {
+      "nameID": 0,
+      "vectorPos": 15,
+      "compiledLen": 100,
+      "compiledOffset": 92,
+      "argumentCount": 0,
+      "argumentOffset": 192,
+      "localsCount": 0,
+      "localsOffset": 192,
+      "globalsCount": 1,
+      "globalsOffset": 192,
+      "unknown1": 12,
+      "unknown2": 1,
+      "lineCount": 21,
+      "lineOffset": 194
+    }
+  ],
+  "literals": [
+    {
+      "type": 1,
+      "offset": 0,
+      "value": "ReviewHL"
+    },
+    {
+      "type": 1,
+      "offset": 14,
+      "value": "Review"
+    },
+    {
+      "type": 1,
+      "offset": 26,
+      "value": "Take?HL"
+    },
+    {
+      "type": 1,
+      "offset": 38,
+      "value": "Take?"
+    },
+    {
+      "type": 1,
+      "offset": 48,
+      "value": "QuitHL"
+    },
+    {
+      "type": 1,
+      "offset": 60,
+      "value": "Quit"
+    }
+  ]
+}

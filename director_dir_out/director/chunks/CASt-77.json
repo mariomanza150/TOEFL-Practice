@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 1255,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 4,
+    "scriptSrcText": "global gChoice, gChoiceStart, gChoiceEnd, gnumAnswers, goffsets\r\ron mouseUp\r  set lpos to the mouseChar\r  set n1 to 1\r  set gChoice to -1\r  repeat with lcount = gnumAnswers down to 0\r    set ls to 1 + value(char n1 to n1 + 4 of goffsets)\r    set n1 to n1 + 5\r    set le to 1 + value(char n1 to n1 + 4 of goffsets)\r    if (lpos >= ls) and (lpos <= le) then\r      set gChoice to gnumAnswers - lcount + 1\r      set gChoiceStart to ls\r      set gChoiceEnd to le\r    end if\r    set n1 to n1 + 5\r  end repeat\r  if gChoice > -1 then\r    hiLiChoice()\r    set the visible of sprite 61 to 0\r  end if\rend\r\ron hiLiChoice\r  set loc1 to charPosToLoc(member \"onstage\", gChoiceStart)\r  set loc2 to charPosToLoc(member \"onstage\", gChoiceEnd)\r  set q to lineHeight(member \"onstage\", 1)\r  if the machineType = 256 then\r    set fh to -((q + q + 1) / 3)\r  else\r    set fh to -((q + q + 1) / 2)\r  end if\r  set loc2 to loc2 + point(1, fh) + the loc of sprite 5\r  set loc1 to loc1 + point(0, 3) + the loc of sprite 5\r  set the rect of sprite 21 to rect(loc1, loc2)\r  set the rect of sprite 22 to rect(loc1, loc2)\r  set the visible of sprite 21 to 1\r  set the visible of sprite 22 to 1\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

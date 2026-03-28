@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 557,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 17,
+    "scriptSrcText": "on exitFrame\r  global gnumWrong\r  if gnumWrong > 0 then\r    if rollOver(7) then\r      set the member of sprite 7 to \"ReviewHL\"\r    else\r      set the member of sprite 7 to \"Review\"\r    end if\r  end if\r  if rollOver(8) then\r    set the member of sprite 8 to \"Take?HL\"\r  else\r    set the member of sprite 8 to \"Take?\"\r  end if\r  if rollOver(9) then\r    set the member of sprite 9 to \"QuitHL\"\r  else\r    set the member of sprite 9 to \"Quit\"\r  end if\r  go(the frame)\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

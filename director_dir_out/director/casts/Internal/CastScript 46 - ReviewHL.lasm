@@ -1,0 +1,6 @@
+on mouseUp
+  [  0] pushcons 0 .............................. <"review">
+  [  2] pusharglistnoret 1 ...................... <"review">
+  [  4] extcall 20 .............................. go("review")
+  [  6] ret
+end

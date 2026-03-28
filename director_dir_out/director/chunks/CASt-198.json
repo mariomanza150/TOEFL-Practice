@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 292,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 28,
+    "scriptSrcText": "on exitFrame\r  global gLevel, gqnum, gChoice, gnum, gQuestWrong, gQuestOrder, gnumWron, gcorrectcount, gWLinecnt, gWLine, gindex\r  set gindex to 0\r  set the visible of sprite 43 to 1\r  nextreview()\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

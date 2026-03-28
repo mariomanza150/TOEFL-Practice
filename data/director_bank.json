@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "source": "director.dir via projectorRays STXT dump",
+    "notes": {
+      "lvdx_len": 755,
+      "qudx_len": 15000,
+      "lvdx_scale": 100,
+      "qudx_scale": 10,
+      "sp_size_scale": 1,
+      "sp_fields": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "questions_built": 0,
+      "t_buffers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  },
+  "questions": []
+}

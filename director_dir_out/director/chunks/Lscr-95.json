@@ -1,0 +1,100 @@
+{
+  "totalLength": 702,
+  "totalLength2": 702,
+  "headerLength": 92,
+  "scriptNumber": 18,
+  "unk20": 2,
+  "parentNumber": -1,
+  "scriptFlags": 0,
+  "unk42": 0,
+  "castID": 65569,
+  "factoryNameID": -1,
+  "handlerVectorsCount": 16,
+  "handlerVectorsOffset": 670,
+  "handlerVectorsSize": 32768,
+  "propertiesCount": 0,
+  "propertiesOffset": 480,
+  "globalsCount": 5,
+  "globalsOffset": 480,
+  "handlersCount": 3,
+  "handlersOffset": 490,
+  "literalsCount": 3,
+  "literalsOffset": 616,
+  "literalsDataCount": 30,
+  "literalsDataOffset": 640,
+  "propertyNameIDs": [],
+  "globalNameIDs": [
+    53,
+    33,
+    27,
+    28,
+    13
+  ],
+  "handlers": [
+    {
+      "nameID": 0,
+      "vectorPos": 15,
+      "compiledLen": 22,
+      "compiledOffset": 92,
+      "argumentCount": 0,
+      "argumentOffset": 114,
+      "localsCount": 0,
+      "localsOffset": 114,
+      "globalsCount": 0,
+      "globalsOffset": 114,
+      "unknown1": 12,
+      "unknown2": 1,
+      "lineCount": 4,
+      "lineOffset": 114
+    },
+    {
+      "nameID": 49,
+      "vectorPos": 65535,
+      "compiledLen": 96,
+      "compiledOffset": 118,
+      "argumentCount": 0,
+      "argumentOffset": 214,
+      "localsCount": 0,
+      "localsOffset": 214,
+      "globalsCount": 0,
+      "globalsOffset": 214,
+      "unknown1": 153,
+      "unknown2": 10,
+      "lineCount": 19,
+      "lineOffset": 214
+    },
+    {
+      "nameID": 50,
+      "vectorPos": 65535,
+      "compiledLen": 216,
+      "compiledOffset": 234,
+      "argumentCount": 0,
+      "argumentOffset": 450,
+      "localsCount": 4,
+      "localsOffset": 450,
+      "globalsCount": 1,
+      "globalsOffset": 458,
+      "unknown1": 612,
+      "unknown2": 32,
+      "lineCount": 20,
+      "lineOffset": 460
+    }
+  ],
+  "literals": [
+    {
+      "type": 1,
+      "offset": 0,
+      "value": "menu"
+    },
+    {
+      "type": 1,
+      "offset": 10,
+      "value": "menu"
+    },
+    {
+      "type": 1,
+      "offset": 20,
+      "value": "menu"
+    }
+  ]
+}

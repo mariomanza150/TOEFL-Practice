@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 248,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 7,
+    "scriptSrcText": "on exitFrame\r  if rollOver(42) then\r    set the member of sprite 42 to \"QuitHL\"\r  else\r    set the member of sprite 42 to \"Quit\"\r  end if\r  go(the frame)\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

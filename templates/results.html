@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Results - {{ exam.exam_title }}{% endblock %}
+
+{% block content %}
+  <h2>Results: {{ exam.exam_title }}</h2>
+
+  <div class="help compact">
+    <ul class="help-list">
+      <li><strong>Review mode:</strong> scan the questions you missed, then repeat a focused 20‑question set for that skill.</li>
+      <li><strong>Scoring:</strong> this page assumes the exam has an answer key (correct choices are highlighted).</li>
+    </ul>
+  </div>
+
+  <div class="score-summary">
+    <p><strong>Score:</strong> {{ earned_points }} / {{ total_points }} ({{ "%.1f"|format(overall_percent) }}%)</p>
+  </div>
+
+  <h3>Section breakdown</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Section</th>
+        <th>Score</th>
+        <th>Percent</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for sec in section_breakdown.values() %}
+        <tr>
+          <td>{{ sec.name }}</td>
+          <td>{{ sec.earned }} / {{ sec.total }}</td>
+          <td>{{ "%.1f"|format(sec.percent) }}%</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>Question review</h3>
+  <ul class="question-review">
+    {% for item in detailed %}
+      {% set q = item.question %}
+      <li class="question-review-item {% if item.is_correct %}correct{% else %}incorrect{% endif %}">
+        <h4>{{ item.section_name }} — {{ q.id }}</h4>
+        <p class="question-text">{{ q.question_text }}</p>
+        <ul class="choices">
+          {% for choice in q.choices %}
+            {% set idx = loop.index0 %}
+            <li
+              class="
+                {% if idx == q.correct_choice_index %}correct-answer{% endif %}
+                {% if idx == item.user_choice and not item.is_correct %}your-answer{% endif %}
+              "
+            >
+              {{ chr(65 + idx) }}. {{ choice }}
+              {% if idx == q.correct_choice_index %} (correct){% endif %}
+              {% if idx == item.user_choice and not item.is_correct %} (your answer){% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        {% if q.explanation %}
+          <p class="explanation"><strong>Explanation:</strong> {{ q.explanation }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <p><a class="btn" href="{{ url_for('index') }}">Back to exams</a></p>
+{% endblock %}
+

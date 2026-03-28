@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 214,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 41,
+    "scriptSrcText": "on exitFrame\r  set the visible of sprite 2 to 1\r  set the visible of sprite 43 to 0\r  set the visible of sprite 44 to 0\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

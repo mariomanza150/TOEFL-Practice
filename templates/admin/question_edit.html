@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Edit Question{% endblock %}
+
+{% block content %}
+  <div class="take-header">
+    <h2>Admin: {% if is_new %}New{% else %}Edit{% endif %} question</h2>
+    <p class="meta"><strong>Exam:</strong> {{ exam_code }} <span class="muted">({{ exam_path }})</span></p>
+    {% if not is_new %}
+      <p class="meta"><strong>ID:</strong> <code>{{ question.id }}</code></p>
+    {% endif %}
+  </div>
+
+  {% if error %}
+    <div class="notice">
+      <p><strong>Error:</strong> {{ error }}</p>
+    </div>
+  {% endif %}
+
+  <form method="post" class="admin-form">
+    <div class="field-grid">
+      <div class="field">
+        <label for="question_id"><strong>Question id</strong></label>
+        <input id="question_id" name="question_id" value="{{ question.id or '' }}" class="text-input" {% if not is_new %}readonly{% endif %}>
+        {% if is_new %}
+          <p class="field-help muted">Must be unique within this exam (e.g. reading_q5).</p>
+        {% endif %}
+      </div>
+      <div class="field">
+        <label for="section_id"><strong>Section</strong></label>
+        <select id="section_id" name="section_id" class="text-input">
+          {% for s in sections %}
+            <option value="{{ s.id }}" {% if s.id == selected_section_id %}selected{% endif %}>{{ s.name }} ({{ s.id }})</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="question_text"><strong>Question text</strong></label>
+      <textarea id="question_text" name="question_text" class="text-area" rows="4">{{ question.question_text }}</textarea>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="category"><strong>Category</strong></label>
+        <input id="category" name="category" value="{{ question.category or '' }}" class="text-input" placeholder="e.g. Grammar, Vocabulary">
+      </div>
+      <div class="field">
+        <label for="order"><strong>Order</strong></label>
+        <input id="order" name="order" type="number" value="{{ question.order or 0 }}" class="text-input">
+      </div>
+      <div class="field">
+        <label for="points"><strong>Points</strong></label>
+        <input id="points" name="points" type="number" value="{{ question.points or 1 }}" class="text-input">
+      </div>
+      <div class="field">
+        <label for="passage_id"><strong>Passage ID</strong></label>
+        <input id="passage_id" name="passage_id" value="{{ question.passage_id or '' }}" class="text-input">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="choices_text"><strong>Choices (one per line)</strong></label>
+      <textarea id="choices_text" name="choices_text" class="text-area" rows="6">{% for c in (question.choices or []) %}{{ c }}{% if not loop.last %}{{ "\n" }}{% endif %}{% endfor %}</textarea>
+      <p class="field-help muted">Order matters. Use 0-based index below for the correct answer.</p>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for="correct_choice_index"><strong>Correct choice index</strong> <span class="muted">(0-based, blank for none)</span></label>
+        <input id="correct_choice_index" name="correct_choice_index" value="{{ '' if question.correct_choice_index is none else question.correct_choice_index }}" class="text-input" placeholder="e.g. 2">
+      </div>
+      <div class="field">
+        <label for="explanation"><strong>Explanation / notes</strong></label>
+        <input id="explanation" name="explanation" value="{{ question.explanation or '' }}" class="text-input">
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top: 0.75rem;">
+      <button class="btn primary" type="submit">Save</button>
+      <a class="btn secondary" href="{{ url_for('admin_question_list', exam_code=exam_code) }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}
+

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ exam.exam_title }}{% endblock %}
+
+{% block content %}
+  <h2>{{ exam.exam_title }}</h2>
+  {% if exam.description %}
+    <p>{{ exam.description }}</p>
+  {% endif %}
+
+  <form method="post" action="/start/{{ exam.id }}">
+    {% for section in exam.sections %}
+      <section class="exam-section">
+        <h3>{{ section.name }}</h3>
+        {% if section.description %}
+          <p class="section-description">{{ section.description }}</p>
+        {% endif %}
+
+        {% set current_passage_id = None %}
+        {% for q in section.questions %}
+          {% if q.passage_id and q.passage_id != current_passage_id %}
+            {% set current_passage_id = q.passage_id %}
+            {% set passage = exam.passages.get(current_passage_id) %}
+            {% if passage %}
+              <article class="passage">
+                <h4>{{ passage.title }}</h4>
+                <p>{{ passage.text }}</p>
+              </article>
+            {% endif %}
+          {% endif %}
+
+          <article class="question">
+            <h4>Question {{ loop.index }}</h4>
+            <p>{{ q.question_text }}</p>
+            <div class="choices">
+              {% for choice in q.choices %}
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="q_{{ q.id }}"
+                    value="{{ loop.index0 }}"
+                  >
+                  <span>{{ choice }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </article>
+        {% endfor %}
+      </section>
+    {% endfor %}
+
+    <button class="btn primary" type="submit">Submit exam</button>
+  </form>
+{% endblock %}
+

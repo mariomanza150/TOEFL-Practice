@@ -1,0 +1,97 @@
+{
+  "totalLength": 546,
+  "totalLength2": 546,
+  "headerLength": 92,
+  "scriptNumber": 22,
+  "unk20": 2,
+  "parentNumber": -1,
+  "scriptFlags": 0,
+  "unk42": 0,
+  "castID": 65578,
+  "factoryNameID": -1,
+  "handlerVectorsCount": 16,
+  "handlerVectorsOffset": 514,
+  "handlerVectorsSize": 32768,
+  "propertiesCount": 0,
+  "propertiesOffset": 240,
+  "globalsCount": 0,
+  "globalsOffset": 240,
+  "handlersCount": 1,
+  "handlersOffset": 240,
+  "literalsCount": 10,
+  "literalsOffset": 282,
+  "literalsDataCount": 152,
+  "literalsDataOffset": 362,
+  "propertyNameIDs": [],
+  "globalNameIDs": [],
+  "handlers": [
+    {
+      "nameID": 0,
+      "vectorPos": 15,
+      "compiledLen": 119,
+      "compiledOffset": 92,
+      "argumentCount": 0,
+      "argumentOffset": 212,
+      "localsCount": 0,
+      "localsOffset": 212,
+      "globalsCount": 5,
+      "globalsOffset": 212,
+      "unknown1": 12,
+      "unknown2": 1,
+      "lineCount": 17,
+      "lineOffset": 222
+    }
+  ],
+  "literals": [
+    {
+      "type": 1,
+      "offset": 0,
+      "value": "You have answered "
+    },
+    {
+      "type": 1,
+      "offset": 24,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 36,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 48,
+      "value": " out of "
+    },
+    {
+      "type": 1,
+      "offset": 62,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 74,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 86,
+      "value": " questions correctly."
+    },
+    {
+      "type": 1,
+      "offset": 112,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 124,
+      "value": "WrongCats"
+    },
+    {
+      "type": 1,
+      "offset": 138,
+      "value": "FixedSys"
+    }
+  ]
+}

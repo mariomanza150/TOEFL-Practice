@@ -1,0 +1,17 @@
+{
+  "type": 11,
+  "infoLen": 717,
+  "specificDataLen": 2,
+  "info": {
+    "dataOffset": 20,
+    "unk1": 0,
+    "unk2": 0,
+    "flags": 0,
+    "scriptId": 29,
+    "scriptSrcText": "on exitFrame\r  global gqbuffer, gLevel, gnum, gqtype, gcat, gCorrectChoiceText, gUserChoiceText, gcorrecthlp\r  fetchQuestion()\r  put \"Test \" into field \"Status\"\r  put string(gLevel) after field \"Status\"\r  put \" Question \" after field \"Status\"\r  put string(gnum) after field \"Status\"\r  put gqbuffer into field \"onstage\"\r  setUnderline()\r  put gCorrectChoiceText into field \"CorrectAnswer\"\r  put gUserChoiceText into field \"UserAnswer\"\r  put gcorrecthlp into field \"CorrectHelp\"\r  put gcat into field \"Category\"\r  if gqtype = 2 then\r    set the visible of sprite 10 to 1\r  else\r    set the visible of sprite 10 to 0\r  end if\rend\r",
+    "name": ""
+  },
+  "member": {
+    "scriptType": 1
+  }
+}

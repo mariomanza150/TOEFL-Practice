@@ -1,0 +1,49 @@
+{
+  "dataOffset": 12,
+  "unk0": 0,
+  "itemsPerCast": 4,
+  "itemsPerCast": 4,
+  "unk1": 0,
+  "entries": [
+    {
+      "name": "Internal",
+      "filePath": "",
+      "preloadSettings": 2,
+      "minMember": 1,
+      "maxMember": 76,
+      "id": 1024
+    },
+    {
+      "name": "temp",
+      "filePath": "",
+      "preloadSettings": 0,
+      "minMember": 0,
+      "maxMember": 0,
+      "id": 1025
+    },
+    {
+      "name": "index",
+      "filePath": "",
+      "preloadSettings": 1,
+      "minMember": 1,
+      "maxMember": 10,
+      "id": 1026
+    },
+    {
+      "name": "qtext",
+      "filePath": "",
+      "preloadSettings": 1,
+      "minMember": 1,
+      "maxMember": 20,
+      "id": 1027
+    },
+    {
+      "name": "help",
+      "filePath": "",
+      "preloadSettings": 0,
+      "minMember": 1,
+      "maxMember": 69,
+      "id": 1028
+    }
+  ]
+}

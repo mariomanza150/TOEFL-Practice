@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+  <h2>Admin</h2>
+  <div class="help">
+    <ul class="help-list">
+      <li><strong>Edit questions</strong> to fix wording, choices, keys, and categories.</li>
+      <li><strong>Categories</strong> controls the presets shown on “Start (type + categories)”.</li>
+    </ul>
+  </div>
+
+  <div class="btn-row">
+    <a class="btn" href="{{ url_for('admin_exams') }}">Manage exams</a>
+    <a class="btn secondary" href="{{ url_for('admin_categories') }}">Manage categories</a>
+  </div>
+
+  <h3 style="margin-top: 1.5rem;">Exams</h3>
+  {% if exams %}
+    <ul class="exam-list">
+      {% for code, path in exams.items() %}
+        <li class="exam-card">
+          <h3>{{ code }}</h3>
+          <p class="exam-code">{{ path.name }}</p>
+          <div class="btn-row">
+            <a class="btn" href="{{ url_for('admin_question_list', exam_code=code) }}">Questions</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No exams found.</p>
+  {% endif %}
+{% endblock %}
+

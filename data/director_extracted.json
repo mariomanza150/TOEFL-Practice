@@ -1,0 +1,113 @@
+{
+  "exam_title": "Extracted Director Exam (Corrected)",
+  "exam_code": "director_extracted",
+  "description": "Full set of validated questions from the legacy Director bank.",
+  "total_duration_minutes": 60,
+  "sections": [
+    {
+      "id": "extracted",
+      "name": "Extracted Questions",
+      "description": "Grammar, Structure, and Usage practice.",
+      "questions": [
+        {
+          "id": "q_1",
+          "order": 1,
+          "question_text": "Numerous homes ________ by the high wind and heavy rain of hurricane Andrew.",
+          "choices": ["destroy", "destroyed", "have destroyed", "were destroyed"],
+          "correct_choice_index": 3,
+          "category": "Passive Voice",
+          "explanation": "The passive voice 'were destroyed' is required here."
+        },
+        {
+          "id": "q_2",
+          "order": 2,
+          "question_text": "According to Buddhist philosophers, nirvana is only achieved through the extinction of individuality existence. ________ until the Articles of Confederation had failed that the United States Constitution was written and ratified.",
+          "choices": ["Not", "It was not", "There was not", "Never"],
+          "correct_choice_index": 1,
+          "category": "Emphatic Structures",
+          "explanation": "'It was not until... that' is the correct emphatic construction."
+        },
+        {
+          "id": "q_3",
+          "order": 3,
+          "question_text": "In poetry, a tercet is a group of three lines that rhyme ________ or are connected by rhyme to an adjacent triplet.",
+          "choices": ["on others", "by the other", "with one another", "in the others"],
+          "correct_choice_index": 2,
+          "category": "Grammar",
+          "explanation": "The phrase 'with one another' correctly indicates a reciprocal relationship."
+        },
+        {
+          "id": "q_4",
+          "order": 4,
+          "question_text": "Vinegar, ________, can actually be made by fermenting any kind of fruit juice such as apple, peach, or pear.",
+          "choices": [
+            "it is a sour liquid which contains acetic acid",
+            "whose is a sour liquid that contains acetic acid",
+            "that it is a sour liquid containing acetic acid",
+            "a sour liquid containing acetic acid"
+          ],
+          "correct_choice_index": 3,
+          "category": "Appositives",
+          "explanation": "Choice D provides a correct appositive phrase describing vinegar."
+        },
+        {
+          "id": "q_5",
+          "order": 5,
+          "question_text": "The islands off of the Gulf coast of Alabama enrapture visitors with their congenial natives, warm climate, and ________.",
+          "choices": [
+            "they have wonderful recreational activities",
+            "recreational activities which are wonderful",
+            "wonderful recreational activities",
+            "activities, they are recreationally wonderful"
+          ],
+          "correct_choice_index": 2,
+          "category": "Parallel Structure",
+          "explanation": "This maintains the parallel list of noun phrases."
+        },
+        {
+          "id": "q_6",
+          "order": 6,
+          "question_text": "Once thought to be only passive, playful creatures, dolphins can assume aggressive attacking characteristics ________.",
+          "choices": [
+            "when protecting themselves",
+            "they protect themselves",
+            "that they protect themselves",
+            "which they protect themselves"
+          ],
+          "correct_choice_index": 0,
+          "category": "Adverbial Phrases",
+          "explanation": "A reduced adverb clause using 'when' is appropriate here."
+        },
+        {
+          "id": "q_7",
+          "order": 7,
+          "question_text": "One of the most important acts of Congress to protect women was the 1910 Mann Act _________ from being imprisoned and transported for immoral purposes.",
+          "choices": [
+            "which prevented women",
+            "in which prevented women",
+            "in that prevented women",
+            "it prevented women"
+          ],
+          "correct_choice_index": 0,
+          "category": "Adjective Clauses",
+          "explanation": "The relative pronoun 'which' correctly introduces the clause."
+        },
+        {
+          "id": "q_10",
+          "order": 10,
+          "question_text": "________ wreaked such destruction on an area as did Hurricane Hugo to Charleston in 1989.",
+          "choices": [
+            "Rarely has a hurricane",
+            "Has a hurricane rarely",
+            "A rarely hurricane has",
+            "Rarely, a hurricane has"
+          ],
+          "correct_choice_index": 0,
+          "category": "Inversion",
+          "explanation": "Negative adverbs like 'Rarely' at the start of a sentence require subject-verb inversion."
+        }
+      ]
+    }
+  ],
+  "passages": {}
+}

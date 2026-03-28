@@ -1,0 +1,12 @@
+global gChoiceStart, gChoiceEnd, gLevel
+
+on mouseUp
+  [  0] getglobal 13 ............................ <gLevel>
+  [  2] pushzero ................................ <0>
+  [  3] gt ...................................... <gLevel > 0>
+  [  4] jmpifz [ 13] ............................ if gLevel > 0 then
+  [  7] pushsymb 54 ............................. <#next>
+  [  9] pusharglistnoret 1 ...................... <#next>
+  [ 11] extcall 20 .............................. go(#next)
+  [ 13] ret
+end

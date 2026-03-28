@@ -1,0 +1,102 @@
+{
+  "totalLength": 546,
+  "totalLength2": 546,
+  "headerLength": 92,
+  "scriptNumber": 28,
+  "unk20": 2,
+  "parentNumber": -1,
+  "scriptFlags": 0,
+  "unk42": 0,
+  "castID": 65588,
+  "factoryNameID": -1,
+  "handlerVectorsCount": 16,
+  "handlerVectorsOffset": 514,
+  "handlerVectorsSize": 32768,
+  "propertiesCount": 0,
+  "propertiesOffset": 234,
+  "globalsCount": 0,
+  "globalsOffset": 234,
+  "handlersCount": 1,
+  "handlersOffset": 234,
+  "literalsCount": 11,
+  "literalsOffset": 276,
+  "literalsDataCount": 150,
+  "literalsDataOffset": 364,
+  "propertyNameIDs": [],
+  "globalNameIDs": [],
+  "handlers": [
+    {
+      "nameID": 0,
+      "vectorPos": 15,
+      "compiledLen": 106,
+      "compiledOffset": 92,
+      "argumentCount": 0,
+      "argumentOffset": 198,
+      "localsCount": 0,
+      "localsOffset": 198,
+      "globalsCount": 8,
+      "globalsOffset": 198,
+      "unknown1": 12,
+      "unknown2": 1,
+      "lineCount": 19,
+      "lineOffset": 214
+    }
+  ],
+  "literals": [
+    {
+      "type": 1,
+      "offset": 0,
+      "value": "Test "
+    },
+    {
+      "type": 1,
+      "offset": 10,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 22,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 34,
+      "value": " Question "
+    },
+    {
+      "type": 1,
+      "offset": 50,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 62,
+      "value": "Status"
+    },
+    {
+      "type": 1,
+      "offset": 74,
+      "value": "onstage"
+    },
+    {
+      "type": 1,
+      "offset": 86,
+      "value": "CorrectAnswer"
+    },
+    {
+      "type": 1,
+      "offset": 104,
+      "value": "UserAnswer"
+    },
+    {
+      "type": 1,
+      "offset": 120,
+      "value": "CorrectHelp"
+    },
+    {
+      "type": 1,
+      "offset": 136,
+      "value": "Category"
+    }
+  ]
+}
