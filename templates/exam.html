@@ -8,7 +8,7 @@
     <p>{{ exam.description }}</p>
   {% endif %}
 
-  <form method="post" action="/start/{{ exam.id }}">
+  <form method="post" action="{{ url_for('exam_view', exam_code=exam.exam_code) }}">
     {% for section in exam.sections %}
       <section class="exam-section">
         <h3>{{ section.name }}</h3>

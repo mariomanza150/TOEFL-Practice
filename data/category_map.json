@@ -1,14 +1,94 @@
 {
   "macros": [
     {
-      "id": "CAT001",
-      "name": "Science",
-      "categories": ["Physics", "Chemistry", "Biology"]
+      "id": "structure",
+      "name": "Sentence Structure",
+      "categories": [
+        "Negation",
+        "Subject-Verb Agreement",
+        "Word Order"
+      ]
     },
     {
-      "id": "CAT002",
-      "name": "Math",
-      "categories": ["Algebra", "Geometry", "Calculus"]
+      "id": "verbs",
+      "name": "Verb Forms & Voice",
+      "categories": [
+        "Gerunds",
+        "Infinitives",
+        "Verb Forms"
+      ]
+    },
+    {
+      "id": "modifiers",
+      "name": "Modifiers & Clauses",
+      "categories": [
+        "Adjective Clauses",
+        "Adjective Groups",
+        "Adjective Phrases",
+        "Adjectives",
+        "Adverb Clauses",
+        "Adverb Phrases",
+        "Appositives",
+        "Noun Clauses"
+      ]
+    },
+    {
+      "id": "connectors",
+      "name": "Connectors & Subordinators",
+      "categories": [
+        "Connectors",
+        "Subordinators"
+      ]
+    },
+    {
+      "id": "prepositions",
+      "name": "Prepositions & Phrases",
+      "categories": [
+        "Prepositional Phrases",
+        "Prepositions"
+      ]
+    },
+    {
+      "id": "usage",
+      "name": "Usage, Articles & Pronouns",
+      "categories": [
+        "Articles",
+        "Noun Groups",
+        "Pronouns",
+        "Usage"
+      ]
+    },
+    {
+      "id": "other",
+      "name": "Other Grammar Topics",
+      "categories": [
+        "AID",
+        "AVP",
+        "DN",
+        "IIADJ PH",
+        "IIPREP PH",
+        "IN",
+        "N",
+        "N C",
+        "N GRPAID",
+        "N P",
+        "N PH",
+        "N PHR",
+        "NE",
+        "PR",
+        "SUB AJC",
+        "SUB AJP",
+        "SUB AV",
+        "SUB AVC",
+        "SUB AVCA",
+        "SUB AVCCN",
+        "SUB AVP",
+        "SUB N CL",
+        "SUB NCL",
+        "SUB NCL, SUB AVC",
+        "USAG",
+        "VII"
+      ]
     }
   ]
 }

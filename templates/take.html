@@ -4,8 +4,13 @@
 
 {% block content %}
   <div class="take-header">
-    <h2>{{ exam.exam_title }}</h2>
-    <p class="meta">Question {{ index + 1 }} of {{ total }}</p>
+    <div>
+      <h2>{{ exam.exam_title }}</h2>
+      <p class="meta">Question {{ index + 1 }} of {{ total }}</p>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" style="width: {{ ((index + 1) / total * 100) | round(1) }}%"></div>
+    </div>
   </div>
 
   <div class="help compact">
@@ -15,41 +20,39 @@
     </ul>
   </div>
 
-  <article class="question">
-    {# --- NEW PASSAGE SECTION --- #}
+  <article class="question take-card">
     {% if question.passage_id %}
       {% set passage = exam.passages.get(question.passage_id) %}
       {% if passage %}
-        <div class="passage-box" style="background: #f9f9f9; padding: 1.5rem; border-left: 4px solid #007bff; margin-bottom: 2rem;">
-          <h3 style="margin-top: 0;">{{ passage.title }}</h3>
-          <div class="passage-text" style="line-height: 1.6; white-space: pre-wrap;">{{ passage.text }}</div>
+        <div class="passage-box">
+          <h3>{{ passage.title }}</h3>
+          <div class="passage-text">{{ passage.text }}</div>
         </div>
       {% endif %}
     {% endif %}
-    {# --- END PASSAGE SECTION --- #}
 
     <p class="category-tag">
       <strong>Category:</strong> {{ question.category or "Uncategorized" }}
     </p>
-    <p class="question-text" style="font-size: 1.2rem; font-weight: 500;">{{ question.question_text }}</p>
+    <p class="question-text lead">{{ question.question_text }}</p>
 
     <form method="post" class="take-form">
       <div class="choices">
         {% for choice in question.choices %}
-          <label class="choice">
+          <label class="choice choice-card">
             <input
               type="radio"
               name="choice"
               value="{{ loop.index0 }}"
               {% if user_choice is not none and user_choice == loop.index0 %}checked{% endif %}
             >
-            <span>{{ chr(65 + loop.index0) }}. {{ choice }}</span>
+            <span><strong>{{ chr(65 + loop.index0) }}.</strong> {{ choice }}</span>
           </label>
         {% endfor %}
       </div>
 
       <div class="take-actions">
-        <button class="btn" type="submit" name="action" value="prev" {% if index == 0 %}disabled{% endif %}>Previous</button>
+        <button class="btn secondary" type="submit" name="action" value="prev" {% if index == 0 %}disabled{% endif %}>Previous</button>
         {% if index < total - 1 %}
           <button class="btn primary" type="submit" name="action" value="next">Next</button>
         {% else %}

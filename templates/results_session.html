@@ -14,12 +14,12 @@
   <div class="help compact">
     <ul class="help-list">
       <li><strong>What you’ll see here:</strong> your selections, category breakdown, and (when keyed) correctness + targeted suggestions.</li>
-      <li><strong>Next step:</strong> take another 20 in the same focus area, or switch exams from the home page.</li>
+      <li><strong>Next step:</strong> retake weak areas, take another 20, or switch exams from the home page.</li>
     </ul>
   </div>
 
   <div class="score-summary">
-    <p><strong>Score:</strong> {{ earned_points }} / {{ total_points }} ({{ "%.1f"|format(overall_percent) }}%)</p>
+    <p class="score-line"><strong>Score:</strong> {{ earned_points }} / {{ total_points }} ({{ "%.1f"|format(overall_percent) }}%)</p>
   </div>
 
   <h3>Category breakdown</h3>
@@ -44,13 +44,19 @@
 
   <h3>Study suggestions</h3>
   {% if has_key and weakest %}
-    <ul>
+    <ul class="suggestion-list">
       {% for w in weakest %}
         <li>
           <strong>{{ w.category }}</strong> — {{ w.earned }}/{{ w.total }} correct ({{ "%.1f"|format(w.acc) }}%). Focus here next.
         </li>
       {% endfor %}
     </ul>
+    <form method="get" action="{{ url_for('start_view', exam_code=exam.exam_code) }}" class="retake-form">
+      {% for w in weakest %}
+        <input type="hidden" name="categories" value="{{ w.category }}">
+      {% endfor %}
+      <button class="btn primary" type="submit">Retake weak areas</button>
+    </form>
   {% else %}
     <p>Complete more keyed practice (or add an answer key) to unlock targeted suggestions.</p>
   {% endif %}
@@ -78,7 +84,7 @@
           {% endfor %}
         </ul>
         {% if q.explanation %}
-          <p class="explanation"><strong>Hint/Tag:</strong> {{ q.explanation }}</p>
+          <p class="explanation"><strong>Explanation:</strong> {{ q.explanation }}</p>
         {% endif %}
       </li>
     {% endfor %}
@@ -86,7 +92,6 @@
 
   <p class="results-actions">
     <a class="btn" href="{{ url_for('start_view', exam_code=exam.exam_code) }}">Take another 20</a>
-    <a class="btn" href="{{ url_for('index') }}">Back to exams</a>
+    <a class="btn secondary" href="{{ url_for('index') }}">Back to exams</a>
   </p>
 {% endblock %}
-

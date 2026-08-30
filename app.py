@@ -4,25 +4,61 @@ import hmac
 import json
 import math
 import os
+import random
 import tempfile
 import time
+import urllib.error
+import urllib.request
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+from urllib.parse import quote
 
 from flask import (
     Flask,
     Response,
     abort,
+    jsonify,
     redirect,
     render_template,
     request,
     session,
     url_for,
 )
+from werkzeug.middleware.proxy_fix import ProxyFix
+
+from api_security import (
+    build_return_url,
+    dumps_canonical,
+    make_launch_token,
+    sign_payload,
+    verify_launch_token,
+)
+from session_store import SessionStore
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
+SESSIONS_DIR = DATA_DIR / "sessions"
+
+
+class _PrefixMiddleware:
+    """Strip APPLICATION_ROOT from PATH_INFO and set SCRIPT_NAME for url_for."""
+
+    def __init__(self, app, prefix: str):
+        self.app = app
+        self.prefix = prefix.rstrip("/") or ""
+
+    def __call__(self, environ, start_response):
+        if not self.prefix:
+            return self.app(environ, start_response)
+        path = environ.get("PATH_INFO") or ""
+        if path == self.prefix or path.startswith(self.prefix + "/"):
+            environ["SCRIPT_NAME"] = self.prefix
+            remainder = path[len(self.prefix) :] or "/"
+            environ["PATH_INFO"] = remainder
+        return self.app(environ, start_response)
 
 
 @dataclass
@@ -156,7 +192,14 @@ def load_exam_files() -> Dict[str, Path]:
     if not DATA_DIR.exists():
         return exams
 
+    skip_names = {
+        "category_map.json",
+        "director_bank.json",
+    }
+
     for path in DATA_DIR.glob("*.json"):
+        if path.name in skip_names or path.name.startswith("."):
+            continue
         try:
             with path.open("r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -188,10 +231,15 @@ def load_exam(exam_code: str) -> Exam:
         data = json.load(f)
 
     passages_map: Dict[str, Passage] = {}
-    for p in data.get("passages", []):
+    raw_passages = data.get("passages", []) or []
+    if isinstance(raw_passages, dict):
+        raw_passages = list(raw_passages.values())
+    for p in raw_passages:
+        if not isinstance(p, dict) or not p.get("id"):
+            continue
         passage = Passage(
             id=p["id"],
-            section_id=p["section_id"],
+            section_id=p.get("section_id", ""),
             title=p.get("title", ""),
             text=p.get("text", ""),
         )
@@ -201,13 +249,16 @@ def load_exam(exam_code: str) -> Exam:
     for s in data.get("sections", []):
         questions: List[Question] = []
         for q in s.get("questions", []):
+            explanation = q.get("explanation")
+            if not explanation:
+                explanation = q.get("help_text")
             question = Question(
                 id=q["id"],
                 order=int(q.get("order", 0)),
                 question_text=q["question_text"],
                 choices=list(q.get("choices", [])),
                 correct_choice_index=q.get("correct_choice_index"),
-                explanation=q.get("explanation"),
+                explanation=explanation,
                 points=int(q.get("points", 1)),
                 passage_id=q.get("passage_id"),
                 category=q.get("category"),
@@ -363,13 +414,11 @@ def select_questions(
             continue
         filtered.append(q)
 
-    # Deterministic-ish shuffle: stable by time but not cryptographic
-    filtered.sort(key=lambda x: (x.order, x.id))
-    # spread by stepping
     if len(filtered) <= n:
+        random.shuffle(filtered)
         return filtered
-    step = max(1, len(filtered) // n)
-    picked = [filtered[i] for i in range(0, len(filtered), step)][:n]
+    picked = random.sample(filtered, n)
+    random.shuffle(picked)
     return picked
 
 
@@ -402,19 +451,268 @@ def compute_study_suggestions(
     return rows[:max_items]
 
 
+def question_public_dict(q: Question, include_key: bool = False) -> Dict[str, Any]:
+    data: Dict[str, Any] = {
+        "id": q.id,
+        "question_text": q.question_text,
+        "choices": q.choices,
+        "category": q.category,
+        "passage_id": q.passage_id,
+        "points": q.points,
+    }
+    if include_key:
+        data["correct_choice_index"] = q.correct_choice_index
+        data["explanation"] = q.explanation
+    return data
+
+
+def score_session(
+    *,
+    exam: Exam,
+    question_ids: List[str],
+    answers: Dict[str, Any],
+    session_id: str,
+    client_ref: str = "",
+    macro_id: str = "",
+) -> Dict[str, Any]:
+    bank = {q.id: q for q in build_question_bank_from_exam(exam)}
+    # Also allow looking up from full exam (for full-exam mode)
+    if not bank:
+        bank = {q.id: q for s in exam.sections for q in s.questions}
+
+    detailed: List[Dict[str, Any]] = []
+    total_points = 0
+    earned_points = 0
+    has_key = True
+    cat_totals: Dict[str, int] = {}
+    cat_earned: Dict[str, int] = {}
+    items: List[Dict[str, Any]] = []
+
+    for qid in question_ids:
+        q = bank.get(qid)
+        if not q:
+            # fallback: search all exam questions
+            for s in exam.sections:
+                for qq in s.questions:
+                    if qq.id == qid:
+                        q = qq
+                        break
+        if not q:
+            continue
+        total_points += q.points
+        raw = answers.get(q.id)
+        user_choice = int(raw) if raw is not None and raw != "" else None
+        if q.correct_choice_index is None:
+            has_key = False
+        is_correct = (
+            q.correct_choice_index is not None and user_choice == q.correct_choice_index
+        )
+        if is_correct:
+            earned_points += q.points
+
+        cat = normalize_category(q.category)
+        cat_totals[cat] = cat_totals.get(cat, 0) + 1
+        if is_correct:
+            cat_earned[cat] = cat_earned.get(cat, 0) + 1
+
+        detailed.append(
+            {
+                "question": q,
+                "user_choice": user_choice,
+                "is_correct": is_correct,
+                "category": cat,
+            }
+        )
+        items.append(
+            {
+                "id": q.id,
+                "category": cat,
+                "user_choice": user_choice,
+                "correct_choice_index": q.correct_choice_index,
+                "is_correct": is_correct,
+                "explanation": q.explanation,
+            }
+        )
+
+    overall_percent = (earned_points / total_points * 100) if total_points else 0.0
+    cat_rows = []
+    for cat, tot in cat_totals.items():
+        earn = cat_earned.get(cat, 0)
+        acc = (earn / tot * 100) if tot else 0.0
+        cat_rows.append({"category": cat, "earned": earn, "total": tot, "acc": acc})
+    cat_rows.sort(key=lambda r: (-r["total"], r["category"]))
+    weakest = compute_study_suggestions(detailed) if has_key else []
+
+    return {
+        "session_id": session_id,
+        "client_ref": client_ref or "",
+        "exam_code": exam.exam_code,
+        "macro_id": macro_id or "",
+        "completed_at": datetime.now(timezone.utc).isoformat(),
+        "score": {
+            "earned": earned_points,
+            "total": total_points,
+            "percent": round(overall_percent, 1),
+        },
+        "categories": cat_rows,
+        "weakest": weakest,
+        "items": items,
+        "has_key": has_key,
+        # UI helpers (not sent in API JSON by default)
+        "_detailed": detailed,
+        "_overall_percent": overall_percent,
+        "_earned_points": earned_points,
+        "_total_points": total_points,
+    }
+
+
+def post_signed_callback(
+    callback_url: str, payload: Dict[str, Any], signing_secret: str
+) -> Tuple[bool, str]:
+    if not callback_url:
+        return False, "no callback_url"
+    public = {
+        k: v for k, v in payload.items() if not str(k).startswith("_")
+    }
+    body = dumps_canonical(public)
+    signature = sign_payload(body, signing_secret)
+    req = urllib.request.Request(
+        callback_url,
+        data=body,
+        method="POST",
+        headers={
+            "Content-Type": "application/json",
+            "X-Webhook-Signature": signature,
+            "User-Agent": "TOEFL-Practice/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return True, f"HTTP {resp.status}"
+    except urllib.error.HTTPError as e:
+        return False, f"HTTP {e.code}"
+    except Exception as e:
+        return False, str(e)
+
+
 def create_app() -> Flask:
     app = Flask(__name__)
-    app.secret_key = "dev-secret-key-change-me"
+    app.secret_key = os.environ.get("SECRET_KEY") or "dev-secret-key-change-me"
     app.jinja_env.globals["chr"] = chr
     app.jinja_env.globals["is_admin"] = lambda: bool(session.get("is_admin"))
 
     admin_password = os.environ.get("ADMIN_PASSWORD") or "admin"
     using_default_admin_password = admin_password == "admin"
+    api_key = os.environ.get("API_KEY") or "dev-api-key-change-me"
+    api_signing_secret = (
+        os.environ.get("API_SIGNING_SECRET") or app.secret_key
+    )
+    public_base_url = (os.environ.get("PUBLIC_BASE_URL") or "").rstrip("/")
+    application_root = (os.environ.get("APPLICATION_ROOT") or "").rstrip("/")
+    if application_root:
+        app.config["APPLICATION_ROOT"] = application_root
+        app.config["SESSION_COOKIE_PATH"] = application_root
+    cors_origins = [
+        o.strip()
+        for o in (os.environ.get("API_CORS_ORIGINS") or "*").split(",")
+        if o.strip()
+    ]
+
+    store = SessionStore(SESSIONS_DIR)
+
+    def build_public_launch_url(token: str) -> str:
+        if public_base_url:
+            return f"{public_base_url}/launch?token={quote(token, safe='')}"
+        return url_for("launch_view", token=token, _external=True)
 
     def require_admin():
         if not session.get("is_admin"):
             return redirect(url_for("login", next=request.path))
         return None
+
+    def require_api_key():
+        provided = request.headers.get("X-API-Key") or ""
+        if not hmac.compare_digest(provided, api_key):
+            return jsonify({"error": "unauthorized"}), 401
+        return None
+
+    def _corsify(resp: Response) -> Response:
+        origin = request.headers.get("Origin")
+        if "*" in cors_origins:
+            resp.headers["Access-Control-Allow-Origin"] = "*"
+        elif origin and origin in cors_origins:
+            resp.headers["Access-Control-Allow-Origin"] = origin
+            resp.headers["Vary"] = "Origin"
+        resp.headers["Access-Control-Allow-Headers"] = "Content-Type, X-API-Key"
+        resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        return resp
+
+    @app.after_request
+    def add_cors_headers(resp: Response):
+        if request.path.startswith("/api/"):
+            return _corsify(resp)
+        return resp
+
+    @app.get("/healthz")
+    def healthz():
+        return jsonify({"ok": True})
+
+    def start_practice_session(
+        *,
+        exam: Exam,
+        macro_id: str = "all",
+        selected_categories: Optional[List[str]] = None,
+        n: int = 20,
+        client_ref: str = "",
+        callback_url: str = "",
+        return_url: str = "",
+    ) -> Dict[str, Any]:
+        macros = load_category_map()
+        bank = build_question_bank_from_exam(exam)
+        picked = select_questions(
+            bank=bank,
+            macro_id=macro_id or "all",
+            selected_categories=selected_categories or [],
+            macros=macros,
+            n=max(1, min(int(n), 50)),
+        )
+        if not picked:
+            raise ValueError("No questions match the selected filters")
+        record = store.create(
+            {
+                "exam_code": exam.exam_code,
+                "macro_id": macro_id or "all",
+                "selected_categories": selected_categories or [],
+                "question_ids": [q.id for q in picked],
+                "idx": 0,
+                "answers": {},
+                "started_at": time.time(),
+                "client_ref": client_ref or "",
+                "callback_url": callback_url or "",
+                "return_url": return_url or "",
+                "status": "in_progress",
+            }
+        )
+        return record
+
+    def current_question_payload(test: Dict[str, Any], exam: Exam) -> Dict[str, Any]:
+        bank = {q.id: q for q in build_question_bank_from_exam(exam)}
+        qids: List[str] = test.get("question_ids", [])
+        idx = int(test.get("idx", 0))
+        idx = max(0, min(idx, len(qids) - 1)) if qids else 0
+        q = bank.get(qids[idx]) if qids else None
+        if not q:
+            raise KeyError("question not found")
+        return {
+            "session_id": test["id"],
+            "exam_code": exam.exam_code,
+            "total": len(qids),
+            "index": idx,
+            "answered": len(test.get("answers") or {}),
+            "status": test.get("status", "in_progress"),
+            "question": question_public_dict(q, include_key=False),
+            "user_choice": (test.get("answers") or {}).get(q.id),
+        }
 
     @app.route("/login", methods=["GET", "POST"])
     def login():
@@ -711,6 +1009,9 @@ def create_app() -> Flask:
                 ids = request.form.getlist("macro_id")
                 names = request.form.getlist("macro_name")
                 cats = request.form.getlist("macro_categories")
+                # Empty POST (no macro fields) must not wipe the existing map.
+                if not ids and not names and not cats:
+                    return redirect(url_for("admin_categories"))
                 macros = []
                 for i in range(min(len(ids), len(names), len(cats))):
                     mid = (ids[i] or "").strip()
@@ -786,54 +1087,45 @@ def create_app() -> Flask:
         macros = load_category_map()
         bank = build_question_bank_from_exam(exam)
 
-        # derive available categories from bank
         categories = sorted({normalize_category(q.category) for q in bank})
+        preselected = request.args.getlist("categories") or []
+        error = None
 
         if request.method == "POST":
             macro_id = request.form.get("macro_id") or "all"
             selected_categories = request.form.getlist("categories")
-
-            picked = select_questions(
-                bank=bank,
-                macro_id=macro_id,
-                selected_categories=selected_categories,
-                macros=macros,
-                n=20,
-            )
-
-            session_id = str(int(time.time() * 1000))
-            session["test"] = {
-                "id": session_id,
-                "exam_code": exam.exam_code,
-                "macro_id": macro_id,
-                "selected_categories": selected_categories,
-                "question_ids": [q.id for q in picked],
-                "idx": 0,
-                "answers": {},
-                "started_at": time.time(),
-            }
-
-            return redirect(url_for("take_view", exam_code=exam.exam_code))
+            try:
+                test = start_practice_session(
+                    exam=exam,
+                    macro_id=macro_id,
+                    selected_categories=selected_categories,
+                    n=20,
+                )
+            except ValueError as e:
+                error = str(e)
+            else:
+                session["test_id"] = test["id"]
+                return redirect(url_for("take_view", exam_code=exam.exam_code))
 
         return render_template(
             "start.html",
             exam=exam,
             macros=macros,
             categories=categories,
+            preselected=preselected,
+            error=error,
+            bank_size=len(bank),
         )
-
-    #@app.route("/start/<exam_code>", methods=["GET", "POST"], endpoint="start_exam")
-    #def start_view(exam_code: str):
-    #    try:
-    #        exam = load_exam(exam_code)
-    #        return render_template("exam.html", exam=exam)
-    #    except KeyError:
-    #        abort(404, "Exam not found")
 
     @app.route("/take/<exam_code>", methods=["GET", "POST"])
     def take_view(exam_code: str):
-        exam = load_exam(exam_code)
-        test = session.get("test")
+        try:
+            exam = load_exam(exam_code)
+        except KeyError:
+            abort(404)
+
+        test_id = session.get("test_id")
+        test = store.get(test_id) if test_id else None
         if not test or test.get("exam_code") != exam_code:
             return redirect(url_for("start_view", exam_code=exam_code))
 
@@ -851,25 +1143,57 @@ def create_app() -> Flask:
         if request.method == "POST":
             action = request.form.get("action") or "next"
             choice = request.form.get("choice")
+            answers = dict(test.get("answers") or {})
             if choice is not None and choice != "":
                 try:
-                    test["answers"][q.id] = int(choice)
+                    answers[q.id] = int(choice)
                 except ValueError:
                     pass
+            test["answers"] = answers
 
             if action == "prev":
                 idx = max(0, idx - 1)
             elif action == "next":
                 idx = min(len(qids) - 1, idx + 1)
             elif action == "submit":
-                session["test"] = test
-                return redirect(url_for("results_session_view", exam_code=exam_code))
+                test["idx"] = idx
+                test["status"] = "submitted"
+                store.save(test)
+                result = score_session(
+                    exam=exam,
+                    question_ids=qids,
+                    answers=answers,
+                    session_id=test["id"],
+                    client_ref=test.get("client_ref") or "",
+                    macro_id=test.get("macro_id") or "",
+                )
+                test["result"] = {
+                    k: v for k, v in result.items() if not str(k).startswith("_")
+                }
+                store.save(test)
+
+                if test.get("callback_url"):
+                    post_signed_callback(
+                        test["callback_url"], result, api_signing_secret
+                    )
+
+                if test.get("return_url"):
+                    return redirect(
+                        build_return_url(
+                            test["return_url"],
+                            test["id"],
+                            test.get("client_ref") or "",
+                        )
+                    )
+                return redirect(
+                    url_for("results_session_view", exam_code=exam_code)
+                )
 
             test["idx"] = idx
-            session["test"] = test
+            store.save(test)
             return redirect(url_for("take_view", exam_code=exam_code))
 
-        user_choice = test.get("answers", {}).get(q.id)
+        user_choice = (test.get("answers") or {}).get(q.id)
         return render_template(
             "take.html",
             exam=exam,
@@ -881,78 +1205,273 @@ def create_app() -> Flask:
 
     @app.route("/results_session/<exam_code>")
     def results_session_view(exam_code: str):
-        exam = load_exam(exam_code)
-        test = session.get("test")
+        try:
+            exam = load_exam(exam_code)
+        except KeyError:
+            abort(404)
+
+        test_id = session.get("test_id")
+        test = store.get(test_id) if test_id else None
         if not test or test.get("exam_code") != exam_code:
             return redirect(url_for("index"))
 
-        bank = {q.id: q for q in build_question_bank_from_exam(exam)}
-        qids: List[str] = test.get("question_ids", [])
-        answers: Dict[str, int] = test.get("answers", {})
-
-        detailed: List[Dict[str, Any]] = []
-        total_points = 0
-        earned_points = 0
-        has_key = True
-
-        cat_totals: Dict[str, int] = {}
-        cat_earned: Dict[str, int] = {}
-
-        for qid in qids:
-            q = bank.get(qid)
-            if not q:
-                continue
-            total_points += q.points
-            user_choice = answers.get(q.id)
-            if q.correct_choice_index is None:
-                has_key = False
-            is_correct = (
-                q.correct_choice_index is not None
-                and user_choice == q.correct_choice_index
-            )
-            if is_correct:
-                earned_points += q.points
-
-            cat = normalize_category(q.category)
-            cat_totals[cat] = cat_totals.get(cat, 0) + 1
-            if is_correct:
-                cat_earned[cat] = cat_earned.get(cat, 0) + 1
-
-            detailed.append(
-                {
-                    "question": q,
-                    "user_choice": user_choice,
-                    "is_correct": is_correct,
-                    "category": cat,
-                }
-            )
-
-        overall_percent = (
-            (earned_points / total_points * 100) if total_points else 0.0
+        result = score_session(
+            exam=exam,
+            question_ids=test.get("question_ids", []),
+            answers=test.get("answers") or {},
+            session_id=test["id"],
+            client_ref=test.get("client_ref") or "",
+            macro_id=test.get("macro_id") or "",
         )
-
-        cat_rows = []
-        for cat, tot in cat_totals.items():
-            earn = cat_earned.get(cat, 0)
-            acc = (earn / tot * 100) if tot else 0.0
-            cat_rows.append({"category": cat, "earned": earn, "total": tot, "acc": acc})
-        weakest = compute_study_suggestions(detailed) if has_key else []
 
         return render_template(
             "results_session.html",
             exam=exam,
-            detailed=detailed,
-            total_points=total_points,
-            earned_points=earned_points,
-            overall_percent=overall_percent,
-            categories=sorted(cat_rows, key=lambda r: (-r["total"], r["category"])),
-            weakest=weakest,
-            has_key=has_key,
+            detailed=result["_detailed"],
+            total_points=result["_total_points"],
+            earned_points=result["_earned_points"],
+            overall_percent=result["_overall_percent"],
+            categories=result["categories"],
+            weakest=result["weakest"],
+            has_key=result["has_key"],
+        )
+
+    @app.get("/launch")
+    def launch_view():
+        token = request.args.get("token") or ""
+        payload = verify_launch_token(token, api_signing_secret)
+        if not payload:
+            abort(400, description="Invalid or expired launch token")
+        exam_code = str(payload.get("exam_code") or "")
+        try:
+            exam = load_exam(exam_code)
+        except KeyError:
+            abort(404)
+        try:
+            test = start_practice_session(
+                exam=exam,
+                macro_id=str(payload.get("macro_id") or "all"),
+                selected_categories=list(payload.get("categories") or []),
+                n=int(payload.get("n") or 20),
+                client_ref=str(payload.get("client_ref") or ""),
+                callback_url=str(payload.get("callback_url") or ""),
+                return_url=str(payload.get("return_url") or ""),
+            )
+        except ValueError as e:
+            abort(400, description=str(e))
+        session["test_id"] = test["id"]
+        return redirect(url_for("take_view", exam_code=exam.exam_code))
+
+    @app.route("/api/v1/exams", methods=["GET", "OPTIONS"])
+    def api_list_exams():
+        if request.method == "OPTIONS":
+            return _corsify(Response(status=204))
+        err = require_api_key()
+        if err:
+            return err
+        macros = [
+            {"id": m.id, "name": m.name, "categories": m.categories}
+            for m in load_category_map()
+        ]
+        exams = []
+        for code, path in load_exam_files().items():
+            try:
+                exam = load_exam(code)
+            except Exception:
+                continue
+            bank = build_question_bank_from_exam(exam)
+            exams.append(
+                {
+                    "exam_code": exam.exam_code,
+                    "exam_title": exam.exam_title,
+                    "description": exam.description,
+                    "total_duration_minutes": exam.total_duration_minutes,
+                    "bankable_questions": len(bank),
+                    "categories": sorted(
+                        {normalize_category(q.category) for q in bank}
+                    ),
+                }
+            )
+        return jsonify({"exams": exams, "macros": macros})
+
+    @app.route("/api/v1/sessions", methods=["POST", "OPTIONS"])
+    def api_create_session():
+        if request.method == "OPTIONS":
+            return _corsify(Response(status=204))
+        err = require_api_key()
+        if err:
+            return err
+        data = request.get_json(silent=True) or {}
+        exam_code = str(data.get("exam_code") or "").strip()
+        try:
+            exam = load_exam(exam_code)
+        except KeyError:
+            return jsonify({"error": "exam not found"}), 404
+        try:
+            test = start_practice_session(
+                exam=exam,
+                macro_id=str(data.get("macro_id") or "all"),
+                selected_categories=list(data.get("categories") or []),
+                n=int(data.get("n") or 20),
+                client_ref=str(data.get("client_ref") or ""),
+                callback_url=str(data.get("callback_url") or ""),
+                return_url="",
+            )
+        except ValueError as e:
+            return jsonify({"error": str(e)}), 400
+        return jsonify(current_question_payload(test, exam)), 201
+
+    @app.route("/api/v1/sessions/<session_id>", methods=["GET", "OPTIONS"])
+    def api_get_session(session_id: str):
+        if request.method == "OPTIONS":
+            return _corsify(Response(status=204))
+        err = require_api_key()
+        if err:
+            return err
+        test = store.get(session_id)
+        if not test:
+            return jsonify({"error": "session not found"}), 404
+        try:
+            exam = load_exam(test["exam_code"])
+        except KeyError:
+            return jsonify({"error": "exam not found"}), 404
+        if test.get("status") == "submitted" and test.get("result"):
+            return jsonify(test["result"])
+        return jsonify(current_question_payload(test, exam))
+
+    @app.route("/api/v1/sessions/<session_id>/answer", methods=["POST", "OPTIONS"])
+    def api_answer(session_id: str):
+        if request.method == "OPTIONS":
+            return _corsify(Response(status=204))
+        err = require_api_key()
+        if err:
+            return err
+        test = store.get(session_id)
+        if not test:
+            return jsonify({"error": "session not found"}), 404
+        if test.get("status") == "submitted":
+            return jsonify({"error": "session already submitted"}), 409
+        try:
+            exam = load_exam(test["exam_code"])
+        except KeyError:
+            return jsonify({"error": "exam not found"}), 404
+
+        bank = {q.id: q for q in build_question_bank_from_exam(exam)}
+        qids: List[str] = test.get("question_ids", [])
+        idx = int(test.get("idx", 0))
+        idx = max(0, min(idx, len(qids) - 1))
+        q = bank.get(qids[idx])
+        if not q:
+            return jsonify({"error": "question not found"}), 404
+
+        data = request.get_json(silent=True) or {}
+        action = str(data.get("action") or "next")
+        choice = data.get("choice")
+        answers = dict(test.get("answers") or {})
+        if choice is not None and choice != "":
+            try:
+                answers[q.id] = int(choice)
+            except (TypeError, ValueError):
+                return jsonify({"error": "choice must be an integer index"}), 400
+        test["answers"] = answers
+
+        if action == "prev":
+            idx = max(0, idx - 1)
+        else:
+            idx = min(len(qids) - 1, idx + 1)
+        test["idx"] = idx
+        store.save(test)
+        return jsonify(current_question_payload(test, exam))
+
+    @app.route("/api/v1/sessions/<session_id>/submit", methods=["POST", "OPTIONS"])
+    def api_submit(session_id: str):
+        if request.method == "OPTIONS":
+            return _corsify(Response(status=204))
+        err = require_api_key()
+        if err:
+            return err
+        test = store.get(session_id)
+        if not test:
+            return jsonify({"error": "session not found"}), 404
+        try:
+            exam = load_exam(test["exam_code"])
+        except KeyError:
+            return jsonify({"error": "exam not found"}), 404
+
+        data = request.get_json(silent=True) or {}
+        # Allow final choice on current question
+        if "choice" in data and data.get("choice") is not None:
+            bank = {q.id: q for q in build_question_bank_from_exam(exam)}
+            qids = test.get("question_ids", [])
+            idx = int(test.get("idx", 0))
+            if 0 <= idx < len(qids):
+                q = bank.get(qids[idx])
+                if q:
+                    answers = dict(test.get("answers") or {})
+                    try:
+                        answers[q.id] = int(data["choice"])
+                        test["answers"] = answers
+                    except (TypeError, ValueError):
+                        return jsonify({"error": "choice must be an integer index"}), 400
+
+        result = score_session(
+            exam=exam,
+            question_ids=test.get("question_ids", []),
+            answers=test.get("answers") or {},
+            session_id=test["id"],
+            client_ref=test.get("client_ref") or "",
+            macro_id=test.get("macro_id") or "",
+        )
+        public = {k: v for k, v in result.items() if not str(k).startswith("_")}
+        test["status"] = "submitted"
+        test["result"] = public
+        store.save(test)
+
+        callback_url = test.get("callback_url") or ""
+        if callback_url:
+            ok, detail = post_signed_callback(
+                callback_url, result, api_signing_secret
+            )
+            public["callback"] = {"ok": ok, "detail": detail}
+
+        return jsonify(public)
+
+    @app.route("/api/v1/launch-token", methods=["POST", "OPTIONS"])
+    def api_launch_token():
+        if request.method == "OPTIONS":
+            return _corsify(Response(status=204))
+        err = require_api_key()
+        if err:
+            return err
+        data = request.get_json(silent=True) or {}
+        exam_code = str(data.get("exam_code") or "").strip()
+        try:
+            load_exam(exam_code)
+        except KeyError:
+            return jsonify({"error": "exam not found"}), 404
+        token = make_launch_token(
+            secret=api_signing_secret,
+            exam_code=exam_code,
+            callback_url=str(data.get("callback_url") or ""),
+            return_url=str(data.get("return_url") or ""),
+            client_ref=str(data.get("client_ref") or ""),
+            macro_id=str(data.get("macro_id") or "all"),
+            categories=list(data.get("categories") or []),
+            n=int(data.get("n") or 20),
+        )
+        return jsonify(
+            {
+                "token": token,
+                "launch_url": build_public_launch_url(token),
+            }
         )
 
     @app.route("/exam/<exam_code>", methods=["GET", "POST"])
     def exam_view(exam_code: str):
-        exam = load_exam(exam_code)
+        try:
+            exam = load_exam(exam_code)
+        except KeyError:
+            abort(404)
 
         if request.method == "POST":
             answers: Dict[str, int] = {}
@@ -974,7 +1493,10 @@ def create_app() -> Flask:
 
     @app.route("/results/<exam_code>")
     def results_view(exam_code: str):
-        exam = load_exam(exam_code)
+        try:
+            exam = load_exam(exam_code)
+        except KeyError:
+            abort(404)
         answers: Dict[str, int] = session.get("answers", {})
 
         total_points = 0
@@ -1027,10 +1549,14 @@ def create_app() -> Flask:
             overall_percent=overall_percent,
         )
 
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
+    if application_root:
+        app.wsgi_app = _PrefixMiddleware(app.wsgi_app, application_root)
+
     return app
 
 
 if __name__ == "__main__":
     app = create_app()
-    app.run(debug=True)
+    app.run(debug=True, host="0.0.0.0", port=int(os.environ.get("PORT") or 5000))
 

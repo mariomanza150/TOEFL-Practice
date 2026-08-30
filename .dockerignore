@@ -1,0 +1,14 @@
+__pycache__
+.venv
+venv
+.env
+.git
+data/sessions
+data/_raw
+director_dir_out
+files_gui
+*.pyc
+.pytest_cache
+smoke_test_app.py
+extract_director_bank.py
+map_projectorrays_chunks.py

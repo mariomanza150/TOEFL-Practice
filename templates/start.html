@@ -4,7 +4,13 @@
 
 {% block content %}
   <h2>{{ exam.exam_title }}</h2>
-  <p class="meta">Build a 20‑question practice set.</p>
+  <p class="meta">Build a 20‑question practice set{% if bank_size %} from {{ bank_size }} keyed questions{% endif %}.</p>
+
+  {% if error %}
+    <div class="notice">
+      <p><strong>Could not start:</strong> {{ error }}</p>
+    </div>
+  {% endif %}
 
   <div class="help">
     <p><strong>How this works:</strong></p>
@@ -27,13 +33,18 @@
       </select>
     </div>
 
-    <details class="field">
+    <details class="field" {% if preselected %}open{% endif %}>
       <summary><strong>Fine-grained categories (optional)</strong></summary>
       <p class="field-help muted">Optional: pick one or more categories. Leave blank to use the exam type above.</p>
       <div class="category-grid">
         {% for cat in categories %}
           <label class="check">
-            <input type="checkbox" name="categories" value="{{ cat }}">
+            <input
+              type="checkbox"
+              name="categories"
+              value="{{ cat }}"
+              {% if cat in preselected %}checked{% endif %}
+            >
             <span>{{ cat }}</span>
           </label>
         {% endfor %}
@@ -44,4 +55,3 @@
     <p class="muted">You can change your selection anytime by coming back to this page.</p>
   </form>
 {% endblock %}
-
